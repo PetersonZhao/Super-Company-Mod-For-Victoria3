@@ -1,5 +1,12 @@
 # Super Company - Changelog
 
+## Unreleased - Annual Marine Development
+
+- Added the International Commercial Group's annual Tidal Ledger project: choose fishing wharves or whaling stations and permanently add 50 levels of the selected resource capacity in one state.
+- State-list creation, pagination, selection, and final application require full ownership, incorporation, and `is_sea_adjacent = yes`, matching both vanilla building potentials. Eligible coastal states can receive capacity from zero; normal building technology requirements still apply.
+- Added four-state pages, operation reselection, final confirmation, cancellation and timeout handling, and independent country-local annual records alongside reclamation.
+- Added Simplified Chinese and English localization and documented all six annual projects and marine acceptance checks.
+
 ## Unreleased - Unused Prestige Text Icon Cleanup
 
 - Removed five unused inline text icon registrations for Benz Automobiles, Benz Engines, Mauser Rifles, Marconi Radio, and Rum after their custom prestige-good definitions were retired.

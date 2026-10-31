@@ -1,0 +1,145 @@
+﻿# All effects are called from the event's country scope.
+super_company_fisheries_begin = {
+	set_variable = super_company_fisheries_pending
+	set_variable = {
+		name = super_company_fisheries_last_year
+		value = year
+	}
+}
+
+# Store a stable country-local snapshot, without writing variables to any states.
+super_company_fisheries_build_state_list = {
+	clear_variable_list = super_company_fisheries_states
+	every_scope_state = {
+		limit = {
+			super_company_fisheries_state_eligible = yes
+		}
+		root = {
+			add_to_variable_list = {
+				name = super_company_fisheries_states
+				target = prev
+			}
+		}
+	}
+	set_variable = { name = super_company_fisheries_offset value = 0 }
+}
+
+# Recheck the snapshot on each page. Lost, split, unincorporated, or inland states disappear.
+# Four visible states plus previous/next/cancel fit the standard event window.
+super_company_fisheries_prepare_page = {
+	clear_saved_scope = super_company_fisheries_state_1
+	clear_saved_scope = super_company_fisheries_state_2
+	clear_saved_scope = super_company_fisheries_state_3
+	clear_saved_scope = super_company_fisheries_state_4
+	clear_saved_scope = super_company_fisheries_selected_state
+	remove_variable = super_company_fisheries_resource
+	remove_variable = super_company_fisheries_has_next
+	set_variable = { name = super_company_fisheries_count value = 0 }
+
+	every_in_list = {
+		variable = super_company_fisheries_states
+		limit = {
+			owner = root
+			super_company_fisheries_state_eligible = yes
+		}
+		root = {
+			change_variable = { name = super_company_fisheries_count add = 1 }
+		}
+	}
+
+	# A shrinking candidate list may invalidate the current page; return to page one.
+	if = {
+		limit = {
+			var:super_company_fisheries_offset >= var:super_company_fisheries_count
+		}
+		set_variable = { name = super_company_fisheries_offset value = 0 }
+	}
+	set_variable = {
+		name = super_company_fisheries_skip
+		value = var:super_company_fisheries_offset
+	}
+	set_variable = { name = super_company_fisheries_slot value = 0 }
+
+	every_in_list = {
+		variable = super_company_fisheries_states
+		limit = {
+			owner = root
+			super_company_fisheries_state_eligible = yes
+		}
+		root = {
+			if = {
+				limit = { var:super_company_fisheries_skip > 0 }
+				change_variable = { name = super_company_fisheries_skip add = -1 }
+			}
+			else = {
+				change_variable = { name = super_company_fisheries_slot add = 1 }
+				if = {
+					limit = { var:super_company_fisheries_slot = 1 }
+					prev = { save_scope_as = super_company_fisheries_state_1 }
+				}
+				else_if = {
+					limit = { var:super_company_fisheries_slot = 2 }
+					prev = { save_scope_as = super_company_fisheries_state_2 }
+				}
+				else_if = {
+					limit = { var:super_company_fisheries_slot = 3 }
+					prev = { save_scope_as = super_company_fisheries_state_3 }
+				}
+				else_if = {
+					limit = { var:super_company_fisheries_slot = 4 }
+					prev = { save_scope_as = super_company_fisheries_state_4 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:super_company_fisheries_slot > 4 }
+		set_variable = super_company_fisheries_has_next
+	}
+	remove_variable = super_company_fisheries_count
+	remove_variable = super_company_fisheries_skip
+	remove_variable = super_company_fisheries_slot
+}
+
+# This guard also prevents a stale confirmation from granting resources a second time.
+super_company_fisheries_apply = {
+	if = {
+		limit = { super_company_fisheries_can_confirm = yes }
+		if = {
+			limit = { var:super_company_fisheries_resource = 1 }
+			scope:super_company_fisheries_selected_state = {
+				state_region = {
+					change_resource_potential = {
+						type = building_fishing_wharf
+						amount = 50
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:super_company_fisheries_resource = 2 }
+			scope:super_company_fisheries_selected_state = {
+				state_region = {
+					change_resource_potential = {
+						type = building_whaling_station
+						amount = 50
+					}
+				}
+			}
+		}
+	}
+}
+
+# Preserve last_year so that cancelling or finishing never grants another offer this year.
+super_company_fisheries_finish = {
+	remove_variable = super_company_fisheries_resource
+	remove_variable = super_company_fisheries_pending
+	remove_variable = super_company_fisheries_offset
+	remove_variable = super_company_fisheries_has_next
+	clear_variable_list = super_company_fisheries_states
+	clear_saved_scope = super_company_fisheries_state_1
+	clear_saved_scope = super_company_fisheries_state_2
+	clear_saved_scope = super_company_fisheries_state_3
+	clear_saved_scope = super_company_fisheries_state_4
+	clear_saved_scope = super_company_fisheries_selected_state
+}

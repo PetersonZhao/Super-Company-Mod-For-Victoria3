@@ -1,4 +1,4 @@
-# Country scope. The company must actually exist in this country.
+﻿# Country scope. The company must actually exist in this country.
 super_company_minerals_country_eligible = {
 	is_player = yes
 	any_company = {
@@ -37,7 +37,8 @@ super_company_minerals_target_eligible = {
 	}
 }
 
-# Country scope. Only one of these five resource choices can ever be paid out.
+# Country scope. Only one of these six resource choices can ever be paid out.
+# Copper uses 6 so existing saved selections 1-5 retain their original meaning.
 super_company_minerals_can_confirm = {
 	super_company_minerals_target_eligible = yes
 	OR = {
@@ -46,5 +47,6 @@ super_company_minerals_can_confirm = {
 		var:super_company_minerals_resource = 3
 		var:super_company_minerals_resource = 4
 		var:super_company_minerals_resource = 5
+		var:super_company_minerals_resource = 6
 	}
 }

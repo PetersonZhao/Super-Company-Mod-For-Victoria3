@@ -1,4 +1,4 @@
-# Country scope. The company must actually exist in this country.
+﻿# Country scope. The company must actually exist in this country.
 super_company_forestry_country_eligible = {
 	is_player = yes
 	any_company = {

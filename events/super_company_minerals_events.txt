@@ -1,4 +1,4 @@
-namespace = super_company_minerals
+﻿namespace = super_company_minerals
 
 # The yearly proposal. Expiry always chooses postponement.
 super_company_minerals.1 = {
@@ -196,6 +196,13 @@ super_company_minerals.3 = {
 			triggered_desc = {
 				trigger = {
 					super_company_minerals_can_confirm = yes
+					var:super_company_minerals_resource = 6
+				}
+				desc = super_company_minerals.3.copper.d
+			}
+			triggered_desc = {
+				trigger = {
+					super_company_minerals_can_confirm = yes
 					var:super_company_minerals_resource = 3
 				}
 				desc = super_company_minerals.3.lead.d
@@ -299,6 +306,16 @@ super_company_minerals.4 = {
 		custom_tooltip = super_company_minerals_select_coal_tt
 		hidden_effect = {
 			set_variable = { name = super_company_minerals_resource value = 2 }
+			trigger_event = { id = super_company_minerals.3 }
+		}
+	}
+
+	option = {
+		name = super_company_minerals.4.copper
+		trigger = { super_company_minerals_target_eligible = yes }
+		custom_tooltip = super_company_minerals_select_copper_tt
+		hidden_effect = {
+			set_variable = { name = super_company_minerals_resource value = 6 }
 			trigger_event = { id = super_company_minerals.3 }
 		}
 	}

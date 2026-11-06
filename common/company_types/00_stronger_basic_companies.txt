@@ -61,7 +61,7 @@ company_international_commercial_group = {
 	possible_prestige_goods = {
 		prestige_good_generic_clothes
 		prestige_good_savile_row_suits
-		prestige_good_campbell_soup
+		prestige_good_generic_groceries
 		prestige_good_bacardi_rum
 		prestige_good_blue_mountain_coffee
 		prestige_good_generic_grain
@@ -355,7 +355,7 @@ company_international_financial_group = {
 
 	possible_prestige_goods = {
 		prestige_good_generic_paper
-		prestige_good_swiss_tools
+		prestige_good_generic_tools
 		prestige_good_rosewood
 		prestige_good_siberian_pine
 	}
@@ -477,7 +477,7 @@ company_tech_industrial_group = {
 	ai_weight = { value = 5 }
 }
 
-# 全球矿业资源集团：铁、煤、铅、硫与黄金
+# 全球矿业资源集团：铁、煤、铜、铅、硫与黄金
 company_global_mining_resources_group = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/mineral_smelting_corporation.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
@@ -486,6 +486,7 @@ company_global_mining_resources_group = {
 	possible_prestige_goods = {
 		prestige_good_swedish_bar_iron
 		prestige_good_silesian_coal
+		prestige_good_copper
 		prestige_good_rio_tinto_sulfur
 		prestige_good_broken_hill_lead
 	}
@@ -493,6 +494,7 @@ company_global_mining_resources_group = {
 	building_types = {
 		building_iron_mine
 		building_coal_mine
+		building_copper_mine
 		building_sulfur_mine
 		building_lead_mine
 	}
@@ -515,6 +517,7 @@ company_global_mining_resources_group = {
 				OR = {
 					is_building_type = building_iron_mine
 					is_building_type = building_coal_mine
+					is_building_type = building_copper_mine
 					is_building_type = building_sulfur_mine
 					is_building_type = building_lead_mine
 				}

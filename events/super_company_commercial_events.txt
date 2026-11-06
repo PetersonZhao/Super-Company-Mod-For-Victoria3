@@ -1,4 +1,4 @@
-namespace = super_company_commercial
+﻿namespace = super_company_commercial
 
 # First prosperity observed at a monthly country check; existing saves qualify too.
 super_company_commercial.1 = {

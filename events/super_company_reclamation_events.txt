@@ -1,4 +1,4 @@
-namespace = super_company_reclamation
+﻿namespace = super_company_reclamation
 
 # The yearly proposal. Expiry always chooses postponement.
 super_company_reclamation.1 = {

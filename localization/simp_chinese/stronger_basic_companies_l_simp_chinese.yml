@@ -4,7 +4,7 @@
  company_global_automotive_industries_desc: "由卡尔·本茨创办的全球性汽车制造企业，整合橡胶、发动机与汽车生产。"
 
  company_international_commercial_group: "国际商业集团"
- company_international_commercial_group_desc: "由亨利·约翰·亨氏创办的国际商业集团，连接农牧渔业、食品、纺织与港口物流。首次检测到繁荣时，若股份公司、银行业或中央银行尚未研究，将触发一次事件，分别增加三项未完成科技基础研究费用80%的进度。繁荣后在每月检查时永久解锁全民教育网络：本国所有已整合州获得受教育机会+50个百分点、识字率增长+0.10%的永久修正，之后新整合的州也会获得。"
+ company_international_commercial_group_desc: "由亨利·约翰·亨氏创办的国际商业集团，连接农牧渔业、食品、纺织与港口物流。首次检测到繁荣时，若股份公司、银行业或中央银行尚未研究，将触发一次事件，分别增加三项未完成科技基础研究费用80%的进度。繁荣后在每月检查时永久解锁全民教育网络：本国所有已整合州获得受教育机会+50个百分点、识字率增长+0.10%的永久修正，之后新整合的州也会获得。另有独立年度事件“四季的种子库”，可选一个已整合且完整拥有的州，一次补齐小麦农场、畜牧场和九类种植园的全部11种潜力，不增加耕地或现成建筑。"
 
  company_global_construction_group: "环球建设集团"
  company_global_construction_group_desc: "由阿尔弗雷德·诺贝尔创办的综合建设集团，整合钢铁、玻璃、炸药、家具与工程建设。"
@@ -30,13 +30,11 @@
  prestige_good_benz_engines: "奔驰发动机"
  prestige_good_michelin_rubber: "米其林橡胶"
  prestige_good_savile_row_suits: "京都和服"
- prestige_good_campbell_soup: "坎贝尔汤品"
  prestige_good_blue_mountain_coffee: "蓝山咖啡"
  prestige_good_tiffany_glass: "蒂芙尼玻璃"
  prestige_good_mauser_rifles: "毛瑟步枪"
  prestige_good_nobel_explosives: "诺贝尔炸药"
  prestige_good_standard_oil: "标准石油"
- prestige_good_swiss_tools: "瑞士工具"
  prestige_good_edison_electricity: "爱迪生电力"
  prestige_good_marconi_radio: "马可尼无线电"
  prestige_good_prr_quick_transport: "高速铁路"
@@ -47,9 +45,10 @@
 
  # 全球矿业资源集团
  company_global_mining_resources_group: "全球矿业资源集团"
- company_global_mining_resources_group_desc: "由奥古斯特·蒂森创办的综合矿业企业，专注于铁矿、煤炭、硫矿、铅矿和金矿的规模化开采。"
+ company_global_mining_resources_group_desc: "由奥古斯特·蒂森创办的综合矿业企业，专注于铁矿、煤炭、铜矿、硫矿、铅矿和金矿的规模化开采。"
 
  # 矿业资源名贵商品
  prestige_good_rio_tinto_sulfur: "力拓硫矿"
  prestige_good_broken_hill_lead: "布罗肯希尔铅矿"
  prestige_good_silesian_coal: "西里西亚煤炭"
+ prestige_good_copper: "极纯紫铜"

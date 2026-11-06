@@ -1,0 +1,56 @@
+﻿# Country scope. The company must actually exist in this country.
+super_company_agriculture_country_eligible = {
+	is_player = yes
+	any_company = {
+		is_company_type = company_type:company_international_commercial_group
+	}
+}
+
+# State scope. Arable building potentials belong to the state region, so exclude split states.
+# Check ownership separately against the event's ROOT country when using saved states.
+# State scope. Fully unlocked states are omitted, including on later pages and final review.
+super_company_agriculture_state_needs_potentials = {
+	OR = {
+		NOT = { has_potential_resource = building_wheat_farm }
+		NOT = { has_potential_resource = building_livestock_ranch }
+		NOT = { has_potential_resource = building_coffee_plantation }
+		NOT = { has_potential_resource = building_cotton_plantation }
+		NOT = { has_potential_resource = building_dye_plantation }
+		NOT = { has_potential_resource = building_opium_plantation }
+		NOT = { has_potential_resource = building_silk_plantation }
+		NOT = { has_potential_resource = building_sugar_plantation }
+		NOT = { has_potential_resource = building_tea_plantation }
+		NOT = { has_potential_resource = building_tobacco_plantation }
+		NOT = { has_potential_resource = building_banana_plantation }
+	}
+}
+
+super_company_agriculture_state_eligible = {
+	is_incorporated = yes
+	is_split_state = no
+	super_company_agriculture_state_needs_potentials = yes
+}
+
+# Country scope. The year is recorded when the offer appears, including if skipped.
+super_company_agriculture_can_start = {
+	super_company_agriculture_country_eligible = yes
+	NOT = { has_variable = super_company_agriculture_pending }
+	OR = {
+		NOT = { has_variable = super_company_agriculture_last_year }
+		var:super_company_agriculture_last_year < year
+	}
+	any_scope_state = {
+		super_company_agriculture_state_eligible = yes
+	}
+}
+
+# Country scope; used both by the button and by the effect immediately before payment.
+super_company_agriculture_can_confirm = {
+	has_variable = super_company_agriculture_pending
+	super_company_agriculture_country_eligible = yes
+	exists = scope:super_company_agriculture_selected_state
+	scope:super_company_agriculture_selected_state = {
+		owner = root
+		super_company_agriculture_state_eligible = yes
+	}
+}

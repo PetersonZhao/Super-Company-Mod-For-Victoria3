@@ -1,4 +1,4 @@
-# Country scope. Each player country receives this prosperity milestone once.
+﻿# Country scope. Each player country receives this prosperity milestone once.
 super_company_commercial_can_start = {
 	is_player = yes
 	NOT = { has_variable = super_company_commercial_first_prosperity }

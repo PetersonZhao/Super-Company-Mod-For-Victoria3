@@ -1,4 +1,4 @@
-namespace = super_company_forestry
+﻿namespace = super_company_forestry
 
 # The yearly proposal. Expiry always chooses postponement.
 super_company_forestry.1 = {

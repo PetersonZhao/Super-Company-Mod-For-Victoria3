@@ -1,4 +1,4 @@
-# All effects are called from the event's country scope.
+﻿# All effects are called from the event's country scope.
 super_company_rubber_begin = {
 	set_variable = super_company_rubber_pending
 	set_variable = {

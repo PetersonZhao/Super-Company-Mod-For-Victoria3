@@ -2,9 +2,9 @@
 
 # Super Company / 超级公司
 
-面向 Victoria 3 1.13 的高强度公司模组：8 家玩家专属公司，以及 6 个可选择地区的年度开发项目。
+面向 Victoria 3 1.15 的高强度公司模组：8 家玩家专属公司，以及 7 个可选择地区的年度开发项目。
 
-An intentionally overpowered company mod for Victoria 3 1.13, with eight player-only companies and six annual development projects with state selection.
+An intentionally overpowered company mod for Victoria 3 1.15, with eight player-only companies and seven annual development projects with state selection.
 
 **[简体中文](#zh-cn) · [English](#english)**
 
@@ -18,7 +18,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 ### 概览与安装
 
-- 模组版本：2.0.0；目标游戏版本：Victoria 3 1.13.11，元数据使用 `1.13.*`。
+- 模组版本：2.0.1；目标游戏版本：Victoria 3 1.15.0，元数据使用 `1.15.*`。已完成本地静态兼容检查，尚未完成 1.15 游戏内验收，详见 [1.15 兼容检查报告](COMPATIBILITY-1.15.md)。
 - 八家公司覆盖资源、基础工业、建设、消费、军工、能源、科研与金融，保留明显超模的强度。
 - 核心产业多数获得 +100% 至 +250% 吞吐量；当前脚本另为粮食农场提供 +500%、建设部门提供 +400%，完整数值见下表。
 - 产业链按公司职责分工，避免同一建筑重复叠加“建筑群 + 单体建筑”吞吐量，并保留价格、供需和扩建决策。
@@ -26,7 +26,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 将模组加入播放集并启用。成立公司需要研究对应技术，并在任一州拥有至少一个达到 5 级的合格建筑；具体名单见各公司条目，扩展建筑不自动计入成立条件。
 
-2.0.0 已删除旧 MTM 公司且不提供兼容壳，2.0.0 之前的存档不保证兼容，建议开始新游戏。对于已经使用当前公司结构的存档，新增年度事件会在重新启动游戏并加载更新后的模组后，于下一次符合条件的年度检查初始化；真实存读档表现仍需游戏内验收。
+升级到 1.15 应开始新游戏：官方说明地图与机制变更使 1.13 / 1.14 存档不兼容，Mod 更新不能消除这项限制。下文的已有存档说明仅适用于同一游戏版本内的 Mod 更新。2.0.0 已删除旧 MTM 公司且不提供兼容壳，2.0.0 之前的 Mod 存档也不保证兼容。对于同一游戏版本内、已经使用当前公司结构的存档，新增年度事件会在重新启动游戏并加载更新后的模组后，于下一次符合条件的年度检查初始化；真实存读档表现仍需游戏内验收。
 
 ### 首任执行官
 
@@ -99,13 +99,13 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 | 移民吸引力 | +20% |
 | 州贸易优势 | +20% |
 
-**声望商品：** 名牌服装、京都和服、坎贝尔汤品、百加得朗姆酒（原版）、蓝山咖啡、优质谷物、精选鱼类、海岛棉、高纯鸦片、阿萨姆茶、雪茄、高速商船，共 12 种。
+**声望商品：** 名牌服装、京都和服、精品加工食品（原版）、百加得朗姆酒（原版）、蓝山咖啡、优质谷物、精选鱼类、海岛棉、高纯鸦片、阿萨姆茶、雪茄、高速商船，共 12 种。1.15 新增合作社黄油后，独立的坎贝尔汤品会使杂货变体达到 4 种，因此改用原版 `prestige_good_generic_groceries`，将注册数保持在 3 种上限内。
 
 承担农牧渔业、食品、纺织等人口消费品供给，以及港口与商船物流；旧 MTM 的港口和商船功能并入本公司。
 
 **年度海洋开发：潮汐的账簿。** 在本国完整拥有、已整合的临海州，选择渔业码头或捕鲸站，永久增加对应资源上限 **50 级**。与“大地的织机”各有独立的年度机会。
 
-**永久教育计划：全民教育网络。** 玩家国家的国际商业集团达到游戏判定的繁荣状态后，在下一次每月国家检查永久解锁；自动为本国每个已整合州添加 **受教育机会 +50 个百分点、识字率增长 +0.10%** 的州修正，无须点击事件。同一州只添加一次，不逐月叠加。识字率增长脚本值为 `0.001`，是原版基础增长修正 `0.0005` 的两倍额外值；它不是立即提高识字率，也不保证每月直接增加 0.10 个百分点。
+**永久教育计划：全民教育网络。** 玩家国家的国际商业集团达到游戏判定的繁荣状态后，在下一次每月国家检查永久解锁；自动为本国每个已整合州添加 **受教育机会 +50 个百分点、识字率增长 +0.10%** 的州修正，无须点击事件。同一州只添加一次，不逐月叠加。识字率增长脚本值为 `0.001`，属于额外修正；它不是立即提高识字率，也不保证每月直接增加 0.10 个百分点。
 
 解锁标记与州修正随存档保存。解锁后，即使集团失去繁荣或解散，已授予的修正和后续补发资格仍保留；新整合或新获得的已整合州会通过整合、易主钩子及每月检查补发，未整合州不发放。分割州中的本国已整合部分同样符合条件，因为修正只作用于本国的州范围。已授予的修正没有期限，也不随州易主主动移除。已有存档更新后，若集团当前已繁荣，可在下一次每月检查解锁；更新前曾经繁荣但目前不繁荣的历史无法追溯。
 
@@ -192,7 +192,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 | 国有化投资回报、政府股息再投资、政府股息效率（各） | +10% |
 | 实业家支持度 | +3 |
 
-**声望商品：** 工艺纸品、瑞士工具、黄檀木、西伯利亚松木，共 4 种。
+**声望商品：** 工艺纸品、精密工具（原版）、黄檀木、西伯利亚松木，共 4 种。1.15 新增菲斯卡工具后，搭配 Cheat Menu Pro 的月时计会使独立瑞士工具成为第 4 种工具变体，因此改用原版 `prestige_good_generic_tools`；当前组合下工具变体为 3 种。
 
 承担木材 → 纸张与工具链，以及金融和投资功能，并接收旧 MTM 的实业家支持度。旧版伐木业 +800% 已降为当前 +200%。
 
@@ -222,7 +222,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 #### 8. 全球矿业资源集团
 
 - **解锁技术：** 炼钢。
-- **成立建筑：** 铁矿、煤矿、硫矿、铅矿。任一州至少有一个达到 5 级。
+- **成立建筑：** 铁矿、煤矿、铜矿、硫矿、铅矿。任一州至少有一个达到 5 级。
 - **扩展建筑：** 金矿。
 
 | 繁荣效果 | 数值 |
@@ -230,9 +230,9 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 | 矿业建筑群吞吐量，含核心矿业及金矿 | +200% |
 | 污染对人群健康的危害减免 | -80% |
 
-**声望商品：** 厄勒格伦德精铁、西里西亚煤炭、力拓硫矿、布罗肯希尔铅矿，共 4 种。
+**声望商品：** 厄勒格伦德精铁、西里西亚煤炭、极纯紫铜、力拓硫矿、布罗肯希尔铅矿，共 5 种。极纯紫铜使用 `prestige_good_copper`，绑定基础商品 `copper`，采用新增的 `prestige_good_copper.dds` 图标和标准 `0.1` 声望加成。
 
-作为铁、煤、铅、硫与黄金等全产业链的资源底座，统一使用矿业建筑群加成，不再叠加“矿业群 + 单矿 + 金矿”多层吞吐量。健康危害减免一项按当前脚本原值 `state_pollution_reduction_health_mult = -0.8` 列出。
+作为铁、煤、铜、铅、硫与黄金等全产业链的资源底座，统一使用矿业建筑群加成，不再叠加“矿业群 + 单矿 + 金矿”多层吞吐量。健康危害减免一项按当前脚本原值 `state_pollution_reduction_health_mult = -0.8` 列出。
 
 
 <a id="zh-chains"></a>
@@ -252,14 +252,15 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 <a id="zh-events"></a>
 
-### 六个年度开发事件
+### 七个年度开发事件
 
 | 已成立且仍存在的公司 | 事件 | 每年选择一个州后的永久效果 |
 |---|---|---|
 | 国际商业集团 | 大地的织机 | +100 可耕土地 |
+| 国际商业集团 | 四季的种子库 | 一次补齐小麦、畜牧及九类种植园的全部 11 种农业建筑潜力 |
 | 国际商业集团 | 潮汐的账簿 | 临海州的渔业码头、捕鲸站二选一，+50 级对应资源上限 |
 | 国际金融集团 | 会生长的抵押品 | +50 级伐木营地资源上限 |
-| 全球矿业资源集团 | 地底的第二次敲击 | 铁、煤、铅、硫、黄金五选一，+50 级对应矿场资源上限 |
+| 全球矿业资源集团 | 地底的第二次敲击 | 铁、煤、铜、铅、硫、黄金六选一，+50 级对应矿场资源上限 |
 | 全球汽车工业集团 | 把雨季装进玻璃 | +50 级橡胶种植园资源上限 |
 | 石油化工巨头 | 第零号油田 | +50 级油井资源上限 |
 
@@ -272,6 +273,14 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 > “下一季的田野。”
 
 流程：年度提案选择“批准部署，选定新的田野” → 分页选州 → 审阅部署委托 → “启动地表织机，登记新耕地”。最终确认后，指定州永久增加 **100 可耕土地**。可以选择“封存装置，暂缓本年度部署”；新增耕地上的农场仍需正常建设与雇工。
+
+#### 国际商业集团：四季的种子库
+
+集团将育种箱、改良牧草、土壤菌种和小型气候设施打包成年度种源配送计划。在本国完整拥有、已整合且尚未具备全部目标潜力的州中，每年选一个州，经过最终确认后一次补齐 **11 种农业建筑潜力**：小麦农场、畜牧场，以及咖啡、棉花、染料、鸦片、丝绸、糖料作物（白糖）、茶、烟草、香蕉种植园。
+
+流程：年度提案 → 分页选州 → 审阅配送及开发许可 → 签署。已有潜力保留，仅补充缺少的种类；全部齐全的州不再进入名单。它不增加可耕土地、不直接建成建筑，各类农牧业仍共用当地耕地并遵循正常建设、雇工与科技要求。可与“大地的织机”的 +100 耕地配合使用，三个商业集团年度项目各有独立机会。
+
+事件前缀为 `super_company_agriculture`，入口为 `super_company_agriculture.1`；它与垦殖和海洋开发分别记录年度和待处理状态。
 
 #### 国际商业集团：潮汐的账簿
 
@@ -295,7 +304,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 > “我们发出的是两次脉冲。第三次是谁敲的？”
 
-流程：年度提案 → 分页选州 → 从**铁、煤、铅、硫、黄金**中选择一种 → 审阅并启动。每年只为所选州的一种矿产永久增加 **50 级对应矿场资源上限**，其他矿种不变。确认前可改选矿种或返回重选州。黄金对应可建金矿，**不生成淘金地**，也不依赖随机资源发现。
+流程：年度提案 → 分页选州 → 从**铁、煤、铜、铅、硫、黄金**中选择一种 → 审阅并启动。每年只为所选州的一种矿产永久增加 **50 级对应矿场资源上限**，其他矿种不变。确认前可改选矿种或返回重选州。黄金对应可建金矿，**不生成淘金地**，也不依赖随机资源发现。
 
 #### 全球汽车工业集团：把雨季装进玻璃
 
@@ -318,21 +327,24 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 1. 对应公司必须实际成立并仍然存在，单纯解锁不满足条件。只面向玩家，无须繁荣。
 2. 选择单位为州，只允许本国**完整拥有且已完成整合**的州；未整合州、外国州和分割州不能选择。土地与资源上限作用于整个州地区，因此排除分割州，以保证增加量属于本国。
-3. 资源项目可从零建立新的 50 级资源潜力；海洋开发另须满足两种建筑共同的原版临海条件。新增建筑继续遵循原版解锁科技，包括橡胶加工、抽油机和航海术。
-4. 首次提案在成立公司后的下一次符合条件的年度国家检查触发，**不固定为 1 月 1 日**。各项目每年独立提供一次机会，五家相关公司同时存在且地区合格时，六个项目可分别使用。
+3. 资源项目可从零建立新的 50 级资源潜力；海洋开发另须满足两种建筑共同的原版临海条件。新增建筑继续遵循原版解锁科技，包括橡胶加工、抽油机、航海术，以及铜矿所需的竖井开采。
+4. 首次提案在成立公司后的下一次符合条件的年度国家检查触发，**不固定为 1 月 1 日**。各项目每年独立提供一次机会，五家相关公司同时存在且地区合格时，七个项目可分别使用。
 5. 每页最多四个州，支持前后翻页和返回重选；矿业可重选矿种，海洋开发可重选作业类型。最终确认时使用开发机会并改变土地或资源。
 6. 名单基于本次计划建立的候选州。打开选择页时重新过滤原始名单，失去或不再符合条件的州被移除；名单缩短导致当前页失效时返回第一页。
 7. 确认前再次检查公司、州归属、完整持有、整合状态和有效资源选择；海洋开发同时复核临海条件。条件失效时可返回重选或暂缓。
 8. 所有阶段均可暂缓，**超时也默认暂缓**，不会自动开发。完成或暂缓后当年不再发放；已有未处理提案时不重复发放。
-9. 同一州可在不同年度重复开发，效果永久累加，并保存进存档。
-10. 对应公司承担开发或勘探费用。效果为增加土地或资源上限；农场、伐木营地、矿场、橡胶种植园、油井、渔业码头和捕鲸站均按常规建设、雇工并生产商品。
+9. 土地和资源上限项目可在不同年度重复开发同一州，效果永久累加并随存档保存。农业潜力项目仅补充缺少的建筑种类，已经齐全的州不会再次入选，也不重复叠加等级。
+10. 对应公司承担开发或勘探费用。效果为增加土地、资源上限或农业建筑种类潜力；农场、伐木营地、矿场、橡胶种植园、油井、渔业码头和捕鲸站均按常规建设、雇工并生产商品。
 11. 各公司项目和各国的名单、年度、进度分别保存，不互相占用机会，不使用全局变量或写入州变量。
 12. 现有存档添加年度事件后，需重新启动游戏、加载更新后的模组，再等待年度检查。已增加的土地和资源容量随存档保留；早于 2.0.0 的公司存档兼容性仍按上文说明处理。
+
+“四季的种子库”需额外核对：一次补齐上述 11 种农业建筑潜力、保留已有其他农业、耕地和现有建筑等级不变；确认前若公司解散、州易主或目标种类已齐全，应阻止发放并允许返回或取消。下次年度检查应排除已齐全州，并保持与垦殖、海洋开发的年度记录独立。
 
 <a id="zh-compatibility"></a>
 
 ### 兼容性与实现
 
+- 2.0.1 对照本地 1.15.0 文件核对了加成、建筑、科技、人物模板、事件引用与图片路径，并修复名贵杂货和工具的变体超限。删除冗余且乱码的全局语言列表覆盖，统一脚本 UTF-8 BOM；详细结果及游戏内待验项目见 [检查报告](COMPATIBILITY-1.15.md)。
 - 不再覆盖原版 `goods` 文件，因此与修改商品、运输力、电力和生活需求的模组更容易共存。公司类型与自有声望商品仍可能和使用相同 key 的模组发生覆盖冲突。
 - 1.13 已弃用的 `manowars` / `ironclads` 声望商品绑定、旧军用造船厂与葡萄种植园 key，以及 12 个失效 modifier 已移除。钢铁、家具、造船修饰符采用 1.13 的单数 building key。
 - MTM 公司已完全删除，其仍有意义的发动机、港口商船、造船海军、军事科技、创新、公司槽和实业家效果已按职责并入八家公司，不提供旧存档兼容壳。
@@ -340,6 +352,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 - 永久教育计划使用独立的 `super_company_education` 修正、触发器、效果与本地化文件，向每月国家检查、州整合和州易主钩子追加动作；不依赖临时的 `prosperity_modifier`，不覆盖原版钩子的效果。
 - 首次繁荣研究事件使用独立的 `super_company_commercial` 文件，向每月国家检查追加动作，通过国家变量防止重复；使用原版 `add_technology_progress` 分别增加 8000 点股份公司、6000 点银行业与 8000 点中央银行研究进度。
 - 年度事件未覆盖原版地图、州历史、建筑或界面，没有使用 `replace_path`，也未改动公司定义来实现这些项目。
+- 农业种类潜力使用原版 `add_resource_potential = 建筑类型`，并逐项通过 `has_potential_resource` 跳过已有种类；不调用资源数量增量，也不修改原版地图或建筑定义。
 - 可耕土地使用 `state_region = { add_arable_land = 100 }`；资源项目使用 `change_resource_potential = { type = 对应建筑 amount = 50 }`，直接改变资源上限，不依赖吞吐量修正模拟资源。
 - 橡胶与油井通过 `bg_extraction` 继承 `capped_by_resources`。不调用 `force_resource_discovery`，避免顺带发现原有地下储量，混淆指定的 50 级增量。真实游戏中仍需核对资源上限和发现机制的交互。
 - 年度事件均提供简体中文与英文本地化；本 README 也完整提供这两种语言。
@@ -347,8 +360,9 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 | 项目文件前缀 | 资源建筑 key | 事件流程编号 |
 |---|---|---|
 | `super_company_reclamation` | 可耕土地，不对应新建筑 | `.1` 提案 → `.2` 选州 → `.3` 确认 |
+| `super_company_agriculture` | 小麦、畜牧及九类种植园，共 11 种 | `.1` 提案 → `.2` 选州 → `.3` 确认 |
 | `super_company_forestry` | `building_logging_camp` | `.1` 提案 → `.2` 选州 → `.3` 签署 |
-| `super_company_minerals` | `building_iron_mine` / `building_coal_mine` / `building_lead_mine` / `building_sulfur_mine` / `building_gold_mine` | `.1` 提案 → `.2` 选州 → `.4` 选矿 → `.3` 启动 |
+| `super_company_minerals` | `building_iron_mine` / `building_coal_mine` / `building_copper_mine` / `building_lead_mine` / `building_sulfur_mine` / `building_gold_mine` | `.1` 提案 → `.2` 选州 → `.4` 选矿 → `.3` 启动 |
 | `super_company_rubber` | `building_rubber_plantation` | `.1` 提案 → `.2` 选州 → `.3` 确认 |
 | `super_company_oil` | `building_oil_rig` | `.1` 提案 → `.2` 选州 → `.3` 确认 |
 | `super_company_fisheries` | `building_fishing_wharf` / `building_whaling_station` | `.1` 提案 → `.2` 筛选临海州 → `.4` 选作业类型 → `.3` 签署 |
@@ -361,10 +375,10 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 当前已做脚本结构、本地化与流程模拟检查；它们不能代替游戏引擎验收。更新模组后重新启动游戏，并核对：
 
-1. 未成立对应公司时不触发；成立后在年度检查获得提案；六个项目同时存在时进度互不影响。
+1. 未成立对应公司时不触发；成立后在年度检查获得提案；七个项目同时存在时进度互不影响。
 2. 名单只包含本国完整拥有的已整合州。候选州超过四个时，检查前后翻页、返回重选、最后一页不足四个，以及没有漏项或重复。
 3. 垦殖确认前后，所选州可耕土地准确增加 100，其他州不变。
-4. 林业准确增加 50 级伐木资源。五种矿产分别测试，每次只增加所选矿种 50 级；黄金应增加可建金矿上限，不出现淘金地或等待发现。
+4. 林业准确增加 50 级伐木资源。六种矿产分别测试，每次只增加所选矿种 50 级；黄金应增加可建金矿上限，不出现淘金地或等待发现。
 5. 橡胶与油井分别在无资源、已有资源、仍有未发现储量的州测试，确认对应可开发上限准确增加 50，未改变其他州、资源或原有地下储量。
 6. 确认没有自动建成建筑或发放商品，原有已建建筑保持原值；资源项目不改变原有可耕土地。
 7. 暂缓、超时、完成后当年不再发放，下一年可以再次收到；同一州跨年开发会累加。
@@ -395,7 +409,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 ### Overview and installation
 
-- Mod version: 2.0.0. Target game version: Victoria 3 1.13.11; metadata supports `1.13.*`.
+- Mod version: 2.0.1. Target game version: Victoria 3 1.15.0; metadata supports `1.15.*`. Local static compatibility checks are complete; 1.15 in-game validation is still pending. See the [compatibility report](COMPATIBILITY-1.15.md).
 - Eight companies cover resources, basic industry, construction, consumer goods, armaments, energy, research, and finance, with intentionally overpowered bonuses.
 - Most core industries receive +100% to +250% throughput. The current script also grants +500% to grain farms and +400% to construction sectors; all values are listed below.
 - Companies have distinct supply-chain roles. The design avoids duplicated building-group and individual-building throughput stacking while retaining prices, supply constraints, and expansion decisions.
@@ -403,7 +417,7 @@ An intentionally overpowered company mod for Victoria 3 1.13, with eight player-
 
 Add the mod to an enabled playset. Establishing a company requires its technology and at least one qualifying building at level 5 in any one state. See each company’s qualifying list; extension buildings do not automatically count toward establishment.
 
-Version 2.0.0 removes the old MTM company without a compatibility shell. Saves from before 2.0.0 are not guaranteed to work, so a new campaign is recommended. For saves already using the current company roster, added annual events initialize at the next eligible annual check after restarting the game and loading the updated mod. Real save/load behavior still needs in-game validation.
+Start a new campaign when upgrading to 1.15: official map and mechanical changes make 1.13 / 1.14 saves incompatible, and a mod update cannot remove that restriction. Existing-save notes below apply only to mod updates within the same game version. Version 2.0.0 also removes the old MTM company without a compatibility shell, so pre-2.0.0 mod saves are not guaranteed to work. Within the same game version, saves already using the current company roster initialize added annual events at the next eligible annual check after restarting the game and loading the updated mod. Real save/load behavior still needs in-game validation.
 
 ### Founding executives
 
@@ -476,13 +490,13 @@ The rubber → engines → automobiles chain uses stronger upstream supply to su
 | Migration attraction | +20% |
 | State trade advantage | +20% |
 
-**Prestige goods:** Designer Clothes, Kyoto Kimonos, Campbell Soup, Bacardi Rum (vanilla), Blue Mountain Coffee, Fine Grain, Select Fish, Sea Island Cotton, Pure Opium, Assam Tea, Cigars, Swift Merchant Marine (12 goods).
+**Prestige goods:** Designer Clothes, Kyoto Kimonos, Gourmet Groceries (vanilla), Bacardi Rum (vanilla), Blue Mountain Coffee, Fine Grain, Select Fish, Sea Island Cotton, Pure Opium, Assam Tea, Cigars, Swift Merchant Marine (12 goods). With Maslosoyuz Butter added in 1.15, standalone Campbell Soup would register a fourth groceries variant. Reusing vanilla `prestige_good_generic_groceries` keeps the count within the limit of three.
 
 Supplies agricultural, livestock, fishing, food, and textile goods for population consumption, together with port and merchant-marine logistics. It absorbs MTM’s port and merchant shipping functions.
 
 **Annual marine development: The Tidal Ledger.** Choose fishing wharves or whaling stations in a fully owned, incorporated coastal state to permanently add **50 levels** of the corresponding resource capacity. This project and A Loom for the Land have independent annual opportunities.
 
-**Permanent education program: Universal Education Network.** Once the player's International Commercial Group satisfies the game's prosperous-company condition, the next monthly country check permanently unlocks the program. Every owned incorporated state automatically receives **+50 percentage points of education access and +0.10% literacy growth**, without an event choice. Each state receives one copy; monthly checks never stack it. Literacy growth uses `0.001`, an extra amount equal to twice the vanilla base modifier of `0.0005`; it does not immediately raise literacy or guarantee a flat 0.10-percentage-point monthly increase.
+**Permanent education program: Universal Education Network.** Once the player's International Commercial Group satisfies the game's prosperous-company condition, the next monthly country check permanently unlocks the program. Every owned incorporated state automatically receives **+50 percentage points of education access and +0.10% literacy growth**, without an event choice. Each state receives one copy; monthly checks never stack it. Literacy growth uses an additional modifier of `0.001`; it does not immediately raise literacy or guarantee a flat 0.10-percentage-point monthly increase.
 
 The country unlock and state modifiers are saved. Loss of prosperity or company dissolution preserves existing awards and eligibility for future awards. Incorporation and ownership-change hooks, backed by monthly checks, award newly incorporated or acquired incorporated states; unincorporated states receive nothing. An owned incorporated portion of a split region qualifies because this modifier operates on the owned state scope. Existing awards have no expiry and are not explicitly removed on ownership changes. In updated saves, a currently prosperous group can unlock the program at the next monthly check; prosperity that ended before this feature was installed cannot be reconstructed.
 
@@ -569,7 +583,7 @@ Connects oil to chemicals and synthetic materials while supporting rail transpor
 | Nationalization investment return, government dividend reinvestment, and government dividend efficiency, each | +10% |
 | Industrialists approval | +3 |
 
-**Prestige goods:** Craft Paper, Swiss Tools, Rosewood, Siberian Pine (4 goods).
+**Prestige goods:** Craft Paper, Precision Tools (vanilla), Rosewood, Siberian Pine (4 goods). With Fiskars Tools added in 1.15, standalone Swiss Tools plus Cheat Menu Pro's Moon Clock would register four tool variants. Reusing vanilla `prestige_good_generic_tools` keeps the current combined count at three.
 
 Handles the timber → paper and tools chain, finance, and investment, including MTM’s former Industrialist approval bonus. The old +800% logging bonus is now +200%.
 
@@ -599,7 +613,7 @@ Connects power to electrical industry and supports universities, innovation, and
 #### 8. Global Mining Resources Group
 
 - **Technology:** Steelworking.
-- **Qualifying buildings:** Iron Mines, Coal Mines, Sulfur Mines, Lead Mines. At least one must reach level 5 in any one state.
+- **Qualifying buildings:** Iron Mines, Coal Mines, Copper Mines, Sulfur Mines, Lead Mines. At least one must reach level 5 in any one state.
 - **Extension buildings:** Gold Mines.
 
 | Prosperity effect | Value |
@@ -607,9 +621,9 @@ Connects power to electrical industry and supports universities, innovation, and
 | Mining building-group throughput, including the core mines and gold mines | +200% |
 | Pollution Health Effects Reduction | -80% |
 
-**Prestige goods:** Oregrounds Iron, Silesian Coal, Rio Tinto Sulfur, Broken Hill Lead (4 goods).
+**Prestige goods:** Oregrounds Iron, Silesian Coal, Ultra-Pure Copper, Rio Tinto Sulfur, Broken Hill Lead (5 goods). Ultra-Pure Copper uses `prestige_good_copper`, base good `copper`, the supplied `prestige_good_copper.dds` icon, and the standard `0.1` prestige bonus.
 
-Provides the iron, coal, lead, sulfur, and gold resource base for the other chains. A single mining building-group modifier replaces stacked group, individual-mine, and gold-mine throughput bonuses. The health-effects-reduction entry is recorded exactly as configured: `state_pollution_reduction_health_mult = -0.8`.
+Provides the iron, coal, copper, lead, sulfur, and gold resource base for the other chains. A single mining building-group modifier replaces stacked group, individual-mine, and gold-mine throughput bonuses. The health-effects-reduction entry is recorded exactly as configured: `state_pollution_reduction_health_mult = -0.8`.
 
 
 <a id="en-chains"></a>
@@ -629,14 +643,15 @@ Most chains keep upstream supply stronger than processing and consumption, while
 
 <a id="en-events"></a>
 
-### Six annual development events
+### Seven annual development events
 
 | Established company that must still exist | Event | Permanent effect in one chosen state each year |
 |---|---|---|
 | International Commercial Group | A Loom for the Land | +100 arable land |
+| International Commercial Group | A Seed Bank for Every Season | Add all 11 target agricultural building potentials at once |
 | International Commercial Group | The Tidal Ledger | Choose fishing wharves or whaling stations in a coastal state: +50 levels of the selected resource capacity |
 | International Financial Group | Collateral That Grows | +50 levels of logging camp resource capacity |
-| Global Mining Resources Group | The Second Knock Below | Choose iron, coal, lead, sulfur, or gold: +50 levels of the selected mine’s resource capacity |
+| Global Mining Resources Group | The Second Knock Below | Choose iron, coal, copper, lead, sulfur, or gold: +50 levels of the selected mine’s resource capacity |
 | Global Automotive Industries | A Rainy Season Under Glass | +50 levels of rubber plantation resource capacity |
 | Petrochemical Giant | Oilfield Number Zero | +50 levels of oil rig resource capacity |
 
@@ -649,6 +664,14 @@ At a grain merchants’ trade fair, the Group unveils the Surface Loom. Silver c
 > “Next season’s fields.”
 
 Flow: annual proposal → “Authorize deployment and designate the new fields” → paginated state selection → contract review → “Activate the Surface Loom and register the new farmland.” Final approval permanently adds **100 arable land** to the selected state. Equipment can instead be stored to postpone the project. Farms on the new land still require normal construction and workers.
+
+#### International Commercial Group: A Seed Bank for Every Season
+
+The Group combines nursery crates, improved pasture roots, soil cultures, and small climate installations into an annual shipment. Each year choose one fully owned, incorporated state missing at least one target potential. Final approval adds all missing potentials for **11 agricultural building types**: wheat farms, livestock ranches, and coffee, cotton, dye, opium, silk, sugar, tea, tobacco, and banana plantations.
+
+Flow: annual proposal → paginated state selection → permit review → approval. Existing types remain; fully unlocked states are omitted. No arable land or completed buildings are added. Agricultural buildings continue to share local arable land and follow normal construction, employment, and technology requirements. Pair this with A Loom for the Land’s +100 arable land; the Commercial Group’s three annual projects have independent opportunities.
+
+The file prefix is `super_company_agriculture`; start with `super_company_agriculture.1`. Its annual and pending markers are independent of reclamation and marine development.
 
 #### International Commercial Group: The Tidal Ledger
 
@@ -672,7 +695,7 @@ A confidential night telegram reports knocking that continues after the drill st
 
 > “We transmitted two pulses. Who made the third knock?”
 
-Flow: annual proposal → paginated state selection → choose **iron, coal, lead, sulfur, or gold** → review and activate. Each year, one mineral in one state permanently gains **50 levels of the corresponding mine’s resource capacity**; all other minerals are unchanged. Before approval, change the mineral or return to choose another state. Gold means buildable gold mines: **no gold fields are created**, and the added capacity does not depend on a random discovery.
+Flow: annual proposal → paginated state selection → choose **iron, coal, copper, lead, sulfur, or gold** → review and activate. Each year, one mineral in one state permanently gains **50 levels of the corresponding mine’s resource capacity**; all other minerals are unchanged. Before approval, change the mineral or return to choose another state. Gold means buildable gold mines: **no gold fields are created**, and the added capacity does not depend on a random discovery.
 
 #### Global Automotive Industries: A Rainy Season Under Glass
 
@@ -695,21 +718,24 @@ Flow: annual proposal → paginated state selection → review the deployment in
 
 1. The corresponding company must actually be established and still exist. Unlocking it is insufficient. Projects are player-only and do not require prosperity.
 2. Selection operates at state level. Only **fully incorporated states whose entire state region belongs to our country** are eligible. Foreign, unincorporated, and split states are excluded. Land and resource potential belong to the whole state region, so excluding split states keeps the full increase inside our country.
-3. Resource projects can create 50 levels of potential from zero; marine development also requires the sea-adjacency condition shared by both vanilla buildings. Buildings follow normal technology requirements, including Rubber Mastication, Pumpjacks, and Navigation.
-4. The first proposal appears at the next eligible annual country check after establishment, **not necessarily January 1**. Each project offers its own opportunity each year; all six can be used independently when the five relevant companies exist and eligible states are available.
+3. Resource projects can create 50 levels of potential from zero; marine development also requires the sea-adjacency condition shared by both vanilla buildings. Buildings follow normal technology requirements, including Rubber Mastication, Pumpjacks, Navigation, and Shaft Mining for copper mines.
+4. The first proposal appears at the next eligible annual country check after establishment, **not necessarily January 1**. Each project offers its own opportunity each year; all seven can be used independently when the five relevant companies exist and eligible states are available.
 5. Each page shows at most four states, with forward/back navigation and reselection. Mining allows mineral reselection, and marine development allows operation reselection. Final approval uses the opportunity and grants the land or resource capacity.
 6. Candidates come from the list created for the current plan. Each selection page filters that original list again, removing lost or ineligible states. If the list shrinks beyond the current page, it returns to page one.
 7. Final approval rechecks the company, ownership, complete possession, incorporation, and valid resource choice. Marine development also rechecks sea adjacency. Changed conditions allow target reselection or postponement.
 8. Every stage allows postponement. **Timeout defaults to postponement**, never automatic development. Completion or cancellation prevents another offer that year; unresolved proposals also prevent duplicates.
-9. The same state can be developed again in later years. Effects accumulate permanently and are stored in the save.
-10. The company pays development or survey costs. Events add land or resource capacity; farms, logging camps, mines, rubber plantations, oil rigs, fishing wharves, and whaling stations follow normal construction, staffing, and goods-production rules.
+9. Land and resource-capacity projects can develop the same state again in later years; their permanent effects accumulate and are saved. The agricultural-potential project only adds missing building types; fully unlocked states are omitted and no building levels are stacked.
+10. The company pays development or survey costs. Events add land, resource capacity, or agricultural building-type potentials; farms, logging camps, mines, rubber plantations, oil rigs, fishing wharves, and whaling stations follow normal construction, staffing, and goods-production rules.
 11. Each project and country keeps separate candidate lists, annual markers, and progress. Projects do not consume one another’s opportunities, use global variables, or write variables onto states.
 12. After adding annual events to an existing save, restart the game, load the updated mod, and wait for the annual check. Added land and resource capacity persist in the save. Company compatibility for pre-2.0.0 saves remains as described above.
+
+For the All-Season Seed Bank, also check that all eleven target potentials are present after one approval, existing non-target agriculture remains, and arable land and completed building levels are unchanged. Dissolution, lost ownership, or another event completing the target potentials before approval must block the award while allowing a return or cancellation. Later annual checks must omit fully unlocked states and retain independent reclamation and marine records.
 
 <a id="en-compatibility"></a>
 
 ### Compatibility and implementation
 
+- Version 2.0.1 checks modifiers, buildings, technologies, character templates, event references and texture paths against local 1.15.0 data, and fixes prestige groceries and tool variant limits. It removes a redundant corrupted global language-list override and standardizes script UTF-8 BOM encoding. See the [compatibility report](COMPATIBILITY-1.15.md) for results and pending in-game checks.
 - The mod no longer overrides vanilla `goods` files, improving coexistence with mods that change goods, transportation, electricity, or needs. Company types and custom prestige goods can still conflict with mods using the same keys.
 - Removed content includes deprecated `manowars` / `ironclads` prestige-good bindings, obsolete military-shipyard and vineyard keys, and 12 invalid modifiers. Steel, furniture, and shipyard modifiers use the singular building keys required by 1.13.
 - MTM has been removed completely. Its useful engine, port and merchant-shipping, shipbuilding and naval, military-tech, innovation, company-slot, and Industrialist effects have been redistributed by company role. No legacy-save compatibility shell is provided.
@@ -717,6 +743,7 @@ Flow: annual proposal → paginated state selection → review the deployment in
 - The permanent education program has separate `super_company_education` modifiers, triggers, effects, and localization. It appends actions to monthly country, state-incorporation, and state-ownership-change hooks, independently of the temporary `prosperity_modifier`, without overriding vanilla hook effects.
 - The first-prosperity research event uses separate `super_company_commercial` files, appends an action to the monthly country pulse, and uses a saved country variable to prevent repeats. Vanilla `add_technology_progress` independently adds 8000 points to Joint-Stock Companies, 6000 to Banking, and 8000 to Central Banking.
 - Annual projects do not override vanilla maps, state history, buildings, or GUI files. They do not use `replace_path` or modify company definitions to implement the projects.
+- Agricultural building-type potentials use vanilla `add_resource_potential = building_type`, guarded individually by `has_potential_resource`. They do not change resource quantities, vanilla maps, or building definitions.
 - Arable land uses `state_region = { add_arable_land = 100 }`. Resource projects use `change_resource_potential = { type = corresponding_building amount = 50 }` to change capacity directly, rather than approximating resources with throughput modifiers.
 - Rubber and oil inherit `capped_by_resources` through `bg_extraction`. The projects do not call `force_resource_discovery`, avoiding incidental discovery of existing underground reserves that could obscure the intended 50-level increase. Real engine interaction between capacity and discovery still needs validation.
 - Every annual event has Simplified Chinese and English localization. This README provides both languages in full.
@@ -724,8 +751,9 @@ Flow: annual proposal → paginated state selection → review the deployment in
 | Project file prefix | Resource building key | Event flow |
 |---|---|---|
 | `super_company_reclamation` | Arable land, not a new building | `.1` proposal → `.2` state selection → `.3` confirmation |
+| `super_company_agriculture` | Wheat, livestock, and nine plantation types: 11 potentials | `.1` proposal → `.2` state selection → `.3` confirmation |
 | `super_company_forestry` | `building_logging_camp` | `.1` proposal → `.2` state selection → `.3` signature |
-| `super_company_minerals` | `building_iron_mine` / `building_coal_mine` / `building_lead_mine` / `building_sulfur_mine` / `building_gold_mine` | `.1` proposal → `.2` state selection → `.4` mineral selection → `.3` activation |
+| `super_company_minerals` | `building_iron_mine` / `building_coal_mine` / `building_copper_mine` / `building_lead_mine` / `building_sulfur_mine` / `building_gold_mine` | `.1` proposal → `.2` state selection → `.4` mineral selection → `.3` activation |
 | `super_company_rubber` | `building_rubber_plantation` | `.1` proposal → `.2` state selection → `.3` confirmation |
 | `super_company_oil` | `building_oil_rig` | `.1` proposal → `.2` state selection → `.3` confirmation |
 | `super_company_fisheries` | `building_fishing_wharf` / `building_whaling_station` | `.1` proposal → `.2` filtered coastal-state selection → `.4` operation choice → `.3` signature |
@@ -738,10 +766,10 @@ Combine a prefix and suffix to form a full event ID, such as `super_company_recl
 
 Script structure, localization, and workflow simulations have been checked. They do not replace engine validation. Restart the game with the updated mod and verify:
 
-1. No proposal without the corresponding company; annual proposals after establishment; independent progress when all six projects are available.
+1. No proposal without the corresponding company; annual proposals after establishment; independent progress when all seven projects are available.
 2. Only fully owned, incorporated states appear. With more than four candidates, test forward/back navigation, reselection, a partially filled final page, and no omitted or repeated states.
 3. Reclamation adds exactly 100 arable land to the selected state, leaving other states unchanged.
-4. Forestry adds exactly 50 levels of logging capacity. Test all five minerals separately: each adds 50 only to its selected mineral. Gold increases gold-mine capacity without gold fields or a discovery wait.
+4. Forestry adds exactly 50 levels of logging capacity. Test all six minerals separately: each adds 50 only to its selected mineral. Gold increases gold-mine capacity without gold fields or a discovery wait.
 5. Test rubber and oil in states with no resource, existing resources, and undiscovered reserves. Confirm the target capacity increases by exactly 50, without changing other states, resources, or existing underground reserves.
 6. No buildings or goods appear automatically; existing building levels remain unchanged. Resource projects leave existing arable land unchanged.
 7. Postponement, timeout, and completion prevent another offer that year. Next-year offers work, and repeated development in later years accumulates.

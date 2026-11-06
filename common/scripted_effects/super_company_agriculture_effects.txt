@@ -1,0 +1,167 @@
+﻿# All effects are called from the event's country scope.
+super_company_agriculture_begin = {
+	set_variable = super_company_agriculture_pending
+	set_variable = {
+		name = super_company_agriculture_last_year
+		value = year
+	}
+}
+
+# Store a stable country-local snapshot, without writing variables to any states.
+super_company_agriculture_build_state_list = {
+	clear_variable_list = super_company_agriculture_states
+	every_scope_state = {
+		limit = {
+			super_company_agriculture_state_eligible = yes
+		}
+		root = {
+			add_to_variable_list = {
+				name = super_company_agriculture_states
+				target = prev
+			}
+		}
+	}
+	set_variable = { name = super_company_agriculture_offset value = 0 }
+}
+
+# Recheck the snapshot on each page. Lost, split, or unincorporated states disappear.
+# Four visible states plus previous/next/cancel fit the standard event window.
+super_company_agriculture_prepare_page = {
+	clear_saved_scope = super_company_agriculture_state_1
+	clear_saved_scope = super_company_agriculture_state_2
+	clear_saved_scope = super_company_agriculture_state_3
+	clear_saved_scope = super_company_agriculture_state_4
+	clear_saved_scope = super_company_agriculture_selected_state
+	remove_variable = super_company_agriculture_has_next
+	set_variable = { name = super_company_agriculture_count value = 0 }
+
+	every_in_list = {
+		variable = super_company_agriculture_states
+		limit = {
+			owner = root
+			super_company_agriculture_state_eligible = yes
+		}
+		root = {
+			change_variable = { name = super_company_agriculture_count add = 1 }
+		}
+	}
+
+	# A shrinking candidate list may invalidate the current page; return to page one.
+	if = {
+		limit = {
+			var:super_company_agriculture_offset >= var:super_company_agriculture_count
+		}
+		set_variable = { name = super_company_agriculture_offset value = 0 }
+	}
+	set_variable = {
+		name = super_company_agriculture_skip
+		value = var:super_company_agriculture_offset
+	}
+	set_variable = { name = super_company_agriculture_slot value = 0 }
+
+	every_in_list = {
+		variable = super_company_agriculture_states
+		limit = {
+			owner = root
+			super_company_agriculture_state_eligible = yes
+		}
+		root = {
+			if = {
+				limit = { var:super_company_agriculture_skip > 0 }
+				change_variable = { name = super_company_agriculture_skip add = -1 }
+			}
+			else = {
+				change_variable = { name = super_company_agriculture_slot add = 1 }
+				if = {
+					limit = { var:super_company_agriculture_slot = 1 }
+					prev = { save_scope_as = super_company_agriculture_state_1 }
+				}
+				else_if = {
+					limit = { var:super_company_agriculture_slot = 2 }
+					prev = { save_scope_as = super_company_agriculture_state_2 }
+				}
+				else_if = {
+					limit = { var:super_company_agriculture_slot = 3 }
+					prev = { save_scope_as = super_company_agriculture_state_3 }
+				}
+				else_if = {
+					limit = { var:super_company_agriculture_slot = 4 }
+					prev = { save_scope_as = super_company_agriculture_state_4 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:super_company_agriculture_slot > 4 }
+		set_variable = super_company_agriculture_has_next
+	}
+	remove_variable = super_company_agriculture_count
+	remove_variable = super_company_agriculture_skip
+	remove_variable = super_company_agriculture_slot
+}
+
+# This guard also prevents a stale confirmation from granting potentials a second time.
+super_company_agriculture_apply = {
+	if = {
+		limit = { super_company_agriculture_can_confirm = yes }
+		scope:super_company_agriculture_selected_state = {
+			if = {
+				limit = { NOT = { has_potential_resource = building_wheat_farm } }
+				state_region = { add_resource_potential = building_wheat_farm }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_livestock_ranch } }
+				state_region = { add_resource_potential = building_livestock_ranch }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_coffee_plantation } }
+				state_region = { add_resource_potential = building_coffee_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_cotton_plantation } }
+				state_region = { add_resource_potential = building_cotton_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_dye_plantation } }
+				state_region = { add_resource_potential = building_dye_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_opium_plantation } }
+				state_region = { add_resource_potential = building_opium_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_silk_plantation } }
+				state_region = { add_resource_potential = building_silk_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_sugar_plantation } }
+				state_region = { add_resource_potential = building_sugar_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_tea_plantation } }
+				state_region = { add_resource_potential = building_tea_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_tobacco_plantation } }
+				state_region = { add_resource_potential = building_tobacco_plantation }
+			}
+			if = {
+				limit = { NOT = { has_potential_resource = building_banana_plantation } }
+				state_region = { add_resource_potential = building_banana_plantation }
+			}
+		}
+	}
+}
+
+# Preserve last_year so that cancelling or finishing never grants another offer this year.
+super_company_agriculture_finish = {
+	remove_variable = super_company_agriculture_pending
+	remove_variable = super_company_agriculture_offset
+	remove_variable = super_company_agriculture_has_next
+	clear_variable_list = super_company_agriculture_states
+	clear_saved_scope = super_company_agriculture_state_1
+	clear_saved_scope = super_company_agriculture_state_2
+	clear_saved_scope = super_company_agriculture_state_3
+	clear_saved_scope = super_company_agriculture_state_4
+	clear_saved_scope = super_company_agriculture_selected_state
+}

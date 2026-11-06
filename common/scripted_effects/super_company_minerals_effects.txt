@@ -1,4 +1,4 @@
-# All effects are called from the event's country scope.
+﻿# All effects are called from the event's country scope.
 super_company_minerals_begin = {
 	set_variable = super_company_minerals_pending
 	set_variable = {
@@ -155,6 +155,17 @@ super_company_minerals_apply = {
 				state_region = {
 					change_resource_potential = {
 						type = building_gold_mine
+						amount = 50
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:super_company_minerals_resource = 6 }
+			scope:super_company_minerals_selected_state = {
+				state_region = {
+					change_resource_potential = {
+						type = building_copper_mine
 						amount = 50
 					}
 				}

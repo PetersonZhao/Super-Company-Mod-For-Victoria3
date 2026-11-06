@@ -1,4 +1,4 @@
-namespace = super_company_oil
+﻿namespace = super_company_oil
 
 # The yearly proposal. Expiry always chooses postponement.
 super_company_oil.1 = {

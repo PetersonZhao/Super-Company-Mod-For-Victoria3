@@ -1,4 +1,4 @@
-# Display settings for the existing arts building-group employee modifier.
+﻿# Display settings for the existing arts building-group employee modifier.
 building_group_bg_arts_employee_mult = {
 	decimals = 1
 	color = bad

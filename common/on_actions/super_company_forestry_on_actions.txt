@@ -1,4 +1,4 @@
-# Append a custom action; do not redefine the vanilla pulse's trigger or effect.
+﻿# Append a custom action; do not redefine the vanilla pulse's trigger or effect.
 on_yearly_pulse_country = {
 	on_actions = {
 		super_company_forestry_yearly

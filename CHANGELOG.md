@@ -1,5 +1,21 @@
 # Super Company - Changelog
 
+## Version 2.0.1 - Victoria 3 1.15 Compatibility
+
+- Added the International Commercial Group’s independent annual All-Season Seed Bank project. Select one fully owned, incorporated state and add every missing potential for wheat farms, livestock ranches, and coffee, cotton, dye, opium, silk, sugar, tea, tobacco, and banana plantations in one approval. States with all eleven potentials are excluded.
+- The new `super_company_agriculture` chain includes four-state pagination, final eligibility checks, cancellation/timeouts, saved annual and pending records, and Chinese/English text. It preserves existing potentials, does not add land or completed buildings, and has its own annual opportunity alongside reclamation and fisheries.
+- Added Ultra-Pure Copper (极纯紫铜), key `prestige_good_copper`, using the supplied copper icon, base good `copper`, and the standard 0.1 prestige bonus. The Global Mining Resources Group now offers five prestige goods, with matching inline icon registration and six-language localization.
+- Added Copper Mines to the Global Mining Resources Group's core industries and level-5 founding requirements. Copper inherits the existing +200% mining-group throughput without a second building-specific bonus.
+- Added copper as the annual mineral project's sixth choice, granting +50 copper-mine capacity in the selected state. Existing resource IDs 1-5 are preserved; copper uses 6. Updated company descriptions in all six supported languages and annual event text in Chinese/English.
+- Updated metadata from `1.13.*` to `1.15.*` after static checks against local Victoria 3 1.15.0. Actual in-game validation is still pending.
+- Replaced standalone Campbell Soup with vanilla Gourmet Groceries. The new Maslosoyuz Butter otherwise pushes groceries to four registered prestige variants.
+- Replaced standalone Swiss Tools with vanilla Precision Tools. The new Fiskars Tools otherwise pushes tools to four variants when Cheat Menu Pro is enabled. Both companies retain their prestige-good counts and all prosperity bonuses.
+- Removed the two retired definitions and inline icon registrations, then deleted the unused Campbell Soup and Victorinox DDS textures and all twelve corresponding localization entries.
+- Removed the unnecessary corrupted `localization/languages.yml` override so the game uses its current language list.
+- Added UTF-8 BOM to 24 existing script files that the previous game log flagged or that used the same encoding.
+- Corrected the outdated literacy-base comparison in the bilingual README and documented that 1.13 / 1.14 saves cannot be migrated to 1.15 by this mod update.
+- Added `COMPATIBILITY-1.15.md` with audit evidence, the remaining Cheat Menu Pro engine-variant conflict, and required in-game checks. Vanilla files and other mods are unchanged.
+
 ## Unreleased - Annual Marine Development
 
 - Added the International Commercial Group's annual Tidal Ledger project: choose fishing wharves or whaling stations and permanently add 50 levels of the selected resource capacity in one state.

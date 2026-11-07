@@ -23,7 +23,7 @@ company_global_automotive_industries = {
 	}
 
 	attainable = {
-		has_technology_researched = combustion_engine
+		always = yes
 	}
 
 	possible = {
@@ -37,7 +37,6 @@ company_global_automotive_industries = {
 				level >= 5
 			}
 		}
-		has_technology_researched = combustion_engine
 	}
 
 	prosperity_modifier = {

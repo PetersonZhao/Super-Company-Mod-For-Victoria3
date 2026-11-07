@@ -24,7 +24,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 - 产业链按公司职责分工，避免同一建筑重复叠加“建筑群 + 单体建筑”吞吐量，并保留价格、供需和扩建决策。
 - 所有公司均为玩家专属，脚本使用 `ai_will_do = { always = no }`；年度项目也只面向玩家。
 
-将模组加入播放集并启用。成立公司需要研究对应技术，并在任一州拥有至少一个达到 5 级的合格建筑；具体名单见各公司条目，扩展建筑不自动计入成立条件。
+将模组加入播放集并启用。全球汽车工业集团满足成立建筑条件即可成立，其余公司还需研究对应技术。所有公司均要求在任一州拥有至少一个达到 5 级的合格建筑；具体名单见各公司条目，扩展建筑不自动计入成立条件。
 
 升级到 1.15 应开始新游戏：官方说明地图与机制变更使 1.13 / 1.14 存档不兼容，Mod 更新不能消除这项限制。下文的已有存档说明仅适用于同一游戏版本内的 Mod 更新。2.0.0 已删除旧 MTM 公司且不提供兼容壳，2.0.0 之前的 Mod 存档也不保证兼容。对于同一游戏版本内、已经使用当前公司结构的存档，新增年度事件会在重新启动游戏并加载更新后的模组后，于下一次符合条件的年度检查初始化；真实存读档表现仍需游戏内验收。
 
@@ -61,7 +61,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 #### 1. 全球汽车工业集团
 
-- **解锁技术：** 内燃机。
+- **解锁方式：** 满足成立建筑条件即可。
 - **成立建筑：** 汽车厂、动力机械厂、橡胶种植园。任一州至少有一个达到 5 级。
 
 | 繁荣效果 | 数值 |
@@ -415,7 +415,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 - Companies have distinct supply-chain roles. The design avoids duplicated building-group and individual-building throughput stacking while retaining prices, supply constraints, and expansion decisions.
 - All companies are player-only through `ai_will_do = { always = no }`. Annual development projects also require a player country.
 
-Add the mod to an enabled playset. Establishing a company requires its technology and at least one qualifying building at level 5 in any one state. See each company’s qualifying list; extension buildings do not automatically count toward establishment.
+Add the mod to an enabled playset. Global Automotive Industries can be established once its building requirement is met; other companies also require their listed technology. Every company requires at least one qualifying building at level 5 in any one state. See each company’s qualifying list; extension buildings do not automatically count toward establishment.
 
 Start a new campaign when upgrading to 1.15: official map and mechanical changes make 1.13 / 1.14 saves incompatible, and a mod update cannot remove that restriction. Existing-save notes below apply only to mod updates within the same game version. Version 2.0.0 also removes the old MTM company without a compatibility shell, so pre-2.0.0 mod saves are not guaranteed to work. Within the same game version, saves already using the current company roster initialize added annual events at the next eligible annual check after restarting the game and loading the updated mod. Real save/load behavior still needs in-game validation.
 
@@ -452,7 +452,7 @@ This README follows the current scripts where they differ from the earlier stand
 
 #### 1. Global Automotive Industries
 
-- **Technology:** Combustion Engine.
+- **Unlock:** Meet the founding-building requirement.
 - **Qualifying buildings:** Automotive Industries, Motor Industries, Rubber Plantations. At least one must reach level 5 in any one state.
 
 | Prosperity effect | Value |

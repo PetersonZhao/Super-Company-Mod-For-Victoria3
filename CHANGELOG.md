@@ -1,5 +1,9 @@
 # Super Company - Changelog
 
+## Unreleased - Automotive Technology Requirement
+
+- Removed Global Automotive Industries' Combustion Engine requirement from both the unlock and establishment checks. Its existing level-5 founding-building requirement still applies. Updated the Chinese and English README.
+
 ## Version 2.0.1 - Victoria 3 1.15 Compatibility
 
 - Added the International Commercial Group’s independent annual All-Season Seed Bank project. Select one fully owned, incorporated state and add every missing potential for wheat farms, livestock ranches, and coffee, cotton, dye, opium, silk, sugar, tea, tobacco, and banana plantations in one approval. States with all eleven potentials are excluded.

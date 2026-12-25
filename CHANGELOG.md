@@ -1,5 +1,9 @@
 # Super Company - Changelog
 
+## Unreleased - A Loom for the Land
+
+- The International Commercial Group's annual reclamation project now adds 200 arable land to the selected state, up from 100. This applies to both random and manual site selection.
+
 ## Unreleased - Hundred-Year Population Plan
 
 - Replaced the International Commercial Group's automatic +100% birth rate bonus with a player choice at first prosperity. Each decade offers no bonus, +10% or +100% nationwide. A timeout gives no bonus for that decade.

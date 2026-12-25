@@ -272,7 +272,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 已成立且仍存在的公司 | 事件 | 每年选择一个州后的永久效果 |
 |---|---|---|
-| 国际商业集团 | 大地的织机 | +100 可耕土地 |
+| 国际商业集团 | 大地的织机 | +200 可耕土地 |
 | 国际商业集团 | 四季的种子库 | 一次补齐小麦、畜牧及九类种植园的全部 11 种农业建筑潜力 |
 | 国际商业集团 | 潮汐的账簿 | 临海州的渔业码头、捕鲸站二选一，+50 级对应资源上限 |
 | 国际金融集团 | 会生长的抵押品 | +50 级伐木营地资源上限 |
@@ -288,13 +288,13 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 > “货物是什么？”<br>
 > “下一季的田野。”
 
-流程：年度提案选择“批准部署，选定新的田野” → 分页选州 → 审阅部署委托 → “启动地表织机，登记新耕地”。最终确认后，指定州永久增加 **100 可耕土地**。可以选择“封存装置，暂缓本年度部署”；新增耕地上的农场仍需正常建设与雇工。
+流程：年度提案选择“批准部署，选定新的田野” → 分页选州 → 审阅部署委托 → “启动地表织机，登记新耕地”。最终确认后，指定州永久增加 **200 可耕土地**。可以选择“封存装置，暂缓本年度部署”；新增耕地上的农场仍需正常建设与雇工。
 
 #### 国际商业集团：四季的种子库
 
 集团将育种箱、改良牧草、土壤菌种和小型气候设施打包成年度种源配送计划。在本国完整拥有、已整合且尚未具备全部目标潜力的州中，每年选一个州，经过最终确认后一次补齐 **11 种农业建筑潜力**：小麦农场、畜牧场，以及咖啡、棉花、染料、鸦片、丝绸、糖料作物（白糖）、茶、烟草、香蕉种植园。
 
-流程：年度提案 → 分页选州 → 审阅配送及开发许可 → 签署。已有潜力保留，仅补充缺少的种类；全部齐全的州不再进入名单。它不增加可耕土地、不直接建成建筑，各类农牧业仍共用当地耕地并遵循正常建设、雇工与科技要求。可与“大地的织机”的 +100 耕地配合使用，三个商业集团年度项目各有独立机会。
+流程：年度提案 → 分页选州 → 审阅配送及开发许可 → 签署。已有潜力保留，仅补充缺少的种类；全部齐全的州不再进入名单。它不增加可耕土地、不直接建成建筑，各类农牧业仍共用当地耕地并遵循正常建设、雇工与科技要求。可与“大地的织机”的 +200 耕地配合使用，三个商业集团年度项目各有独立机会。
 
 事件前缀为 `super_company_agriculture`，入口为 `super_company_agriculture.1`；它与垦殖和海洋开发分别记录年度和待处理状态。
 
@@ -369,7 +369,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 - 首次繁荣研究事件使用独立的 `super_company_commercial` 文件，向每月国家检查追加动作，通过国家变量防止重复；使用原版 `add_technology_progress` 分别增加 8000 点股份公司、6000 点银行业与 8000 点中央银行研究进度。
 - 年度事件未覆盖原版地图、州历史、建筑或界面，没有使用 `replace_path`，也未改动公司定义来实现这些项目。
 - 农业种类潜力使用原版 `add_resource_potential = 建筑类型`，并逐项通过 `has_potential_resource` 跳过已有种类；不调用资源数量增量，也不修改原版地图或建筑定义。
-- 可耕土地使用 `state_region = { add_arable_land = 100 }`；资源项目使用 `change_resource_potential = { type = 对应建筑 amount = 50 }`，直接改变资源上限，不依赖吞吐量修正模拟资源。
+- 可耕土地使用 `state_region = { add_arable_land = 200 }`；资源项目使用 `change_resource_potential = { type = 对应建筑 amount = 50 }`，直接改变资源上限，不依赖吞吐量修正模拟资源。
 - 橡胶与油井通过 `bg_extraction` 继承 `capped_by_resources`。不调用 `force_resource_discovery`，避免顺带发现原有地下储量，混淆指定的 50 级增量。真实游戏中仍需核对资源上限和发现机制的交互。
 - 年度事件均提供简体中文与英文本地化；本 README 也完整提供这两种语言。
 
@@ -393,7 +393,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 1. 未成立对应公司时不触发；成立后在年度检查获得提案；七个项目同时存在时进度互不影响。
 2. 检查随机选址只给按钮上显示的州发放一次奖励，矿业和海洋开发在选定类型后直接生效。返回手动选址后仍需最终确认。名单只包含本国完整拥有的已整合州。候选州超过四个时，检查前后翻页、返回重选、最后一页不足四个，以及没有漏项或重复。
-3. 垦殖确认前后，所选州可耕土地准确增加 100，其他州不变。
+3. 垦殖确认前后，所选州可耕土地准确增加 200，其他州不变。
 4. 林业准确增加 50 级伐木资源。六种矿产分别测试，每次只增加所选矿种 50 级；黄金应增加可建金矿上限，不出现淘金地或等待发现。
 5. 橡胶与油井分别在无资源、已有资源、仍有未发现储量的州测试，确认对应可开发上限准确增加 50，未改变其他州、资源或原有地下储量。
 6. 确认没有自动建成建筑或发放商品，原有已建建筑保持原值；资源项目不改变原有可耕土地。
@@ -681,7 +681,7 @@ The step-by-step flows below describe manual site selection.
 
 | Established company that must still exist | Event | Permanent effect in one chosen state each year |
 |---|---|---|
-| International Commercial Group | A Loom for the Land | +100 arable land |
+| International Commercial Group | A Loom for the Land | +200 arable land |
 | International Commercial Group | A Seed Bank for Every Season | Add all 11 target agricultural building potentials at once |
 | International Commercial Group | The Tidal Ledger | Choose fishing wharves or whaling stations in a coastal state: +50 levels of the selected resource capacity |
 | International Financial Group | Collateral That Grows | +50 levels of logging camp resource capacity |
@@ -697,13 +697,13 @@ At a grain merchants’ trade fair, the Group unveils the Surface Loom. Silver c
 > “What is the cargo?”<br>
 > “Next season’s fields.”
 
-Flow: annual proposal → “Authorize deployment and designate the new fields” → paginated state selection → contract review → “Activate the Surface Loom and register the new farmland.” Final approval permanently adds **100 arable land** to the selected state. Equipment can instead be stored to postpone the project. Farms on the new land still require normal construction and workers.
+Flow: annual proposal → “Authorize deployment and designate the new fields” → paginated state selection → contract review → “Activate the Surface Loom and register the new farmland.” Final approval permanently adds **200 arable land** to the selected state. Equipment can instead be stored to postpone the project. Farms on the new land still require normal construction and workers.
 
 #### International Commercial Group: A Seed Bank for Every Season
 
 The Group combines nursery crates, improved pasture roots, soil cultures, and small climate installations into an annual shipment. Each year choose one fully owned, incorporated state missing at least one target potential. Final approval adds all missing potentials for **11 agricultural building types**: wheat farms, livestock ranches, and coffee, cotton, dye, opium, silk, sugar, tea, tobacco, and banana plantations.
 
-Flow: annual proposal → paginated state selection → permit review → approval. Existing types remain; fully unlocked states are omitted. No arable land or completed buildings are added. Agricultural buildings continue to share local arable land and follow normal construction, employment, and technology requirements. Pair this with A Loom for the Land’s +100 arable land; the Commercial Group’s three annual projects have independent opportunities.
+Flow: annual proposal → paginated state selection → permit review → approval. Existing types remain; fully unlocked states are omitted. No arable land or completed buildings are added. Agricultural buildings continue to share local arable land and follow normal construction, employment, and technology requirements. Pair this with A Loom for the Land’s +200 arable land; the Commercial Group’s three annual projects have independent opportunities.
 
 The file prefix is `super_company_agriculture`; start with `super_company_agriculture.1`. Its annual and pending markers are independent of reclamation and marine development.
 
@@ -778,7 +778,7 @@ For the All-Season Seed Bank, also check that all eleven target potentials are p
 - The first-prosperity research event uses separate `super_company_commercial` files, appends an action to the monthly country pulse, and uses a saved country variable to prevent repeats. Vanilla `add_technology_progress` independently adds 8000 points to Joint-Stock Companies, 6000 to Banking, and 8000 to Central Banking.
 - Annual projects do not override vanilla maps, state history, buildings, or GUI files. They do not use `replace_path` or modify company definitions to implement the projects.
 - Agricultural building-type potentials use vanilla `add_resource_potential = building_type`, guarded individually by `has_potential_resource`. They do not change resource quantities, vanilla maps, or building definitions.
-- Arable land uses `state_region = { add_arable_land = 100 }`. Resource projects use `change_resource_potential = { type = corresponding_building amount = 50 }` to change capacity directly, rather than approximating resources with throughput modifiers.
+- Arable land uses `state_region = { add_arable_land = 200 }`. Resource projects use `change_resource_potential = { type = corresponding_building amount = 50 }` to change capacity directly, rather than approximating resources with throughput modifiers.
 - Rubber and oil inherit `capped_by_resources` through `bg_extraction`. The projects do not call `force_resource_discovery`, avoiding incidental discovery of existing underground reserves that could obscure the intended 50-level increase. Real engine interaction between capacity and discovery still needs validation.
 - Every annual event has Simplified Chinese and English localization. This README provides both languages in full.
 
@@ -802,7 +802,7 @@ Script structure, localization, and workflow simulations have been checked. They
 
 1. No proposal without the corresponding company; annual proposals after establishment; independent progress when all seven projects are available.
 2. Check that the random option awards only the displayed state, once. Mining and marine development should complete as soon as a type is chosen. Returning to manual selection should restore final review. Only fully owned, incorporated states appear. With more than four candidates, test forward/back navigation, reselection, a partially filled final page, and no omitted or repeated states.
-3. Reclamation adds exactly 100 arable land to the selected state, leaving other states unchanged.
+3. Reclamation adds exactly 200 arable land to the selected state, leaving other states unchanged.
 4. Forestry adds exactly 50 levels of logging capacity. Test all six minerals separately: each adds 50 only to its selected mineral. Gold increases gold-mine capacity without gold fields or a discovery wait.
 5. Test rubber and oil in states with no resource, existing resources, and undiscovered reserves. Confirm the target capacity increases by exactly 50, without changing other states, resources, or existing underground reserves.
 6. No buildings or goods appear automatically; existing building levels remain unchanged. Resource projects leave existing arable land unchanged.

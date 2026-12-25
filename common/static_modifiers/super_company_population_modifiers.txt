@@ -1,0 +1,10 @@
+﻿# Country modifiers apply to all states without iterating over them.
+super_company_population_allowance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_birth_rate_mult = 0.10
+}
+
+super_company_population_boom = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_birth_rate_mult = 1.00
+}

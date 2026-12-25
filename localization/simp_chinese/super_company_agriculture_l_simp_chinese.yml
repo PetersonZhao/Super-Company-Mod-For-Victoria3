@@ -3,6 +3,7 @@
  super_company_agriculture.1.d: "货栈收到一批没有标注产地的育种箱。箱中并排生长着麦苗、咖啡幼株与香蕉吸芽，隔层里装着经过改良的牧草根系和土壤菌种。国际商业集团的园艺师把这套组合称为“四季种子库”：借助育种、土壤调理和小型气候设施，让原本受地域限制的农牧产业获得新的立足点。\n\n集团申请把本年度的一套种源与配套设施部署到一个已整合地区，一次补齐小麦农场、畜牧场及九类种植园的开发潜力。已有产业不会被替换，新产业仍需土地、建设与工人。"
  super_company_agriculture.1.f: "“这些箱子来自哪个季节？”\n“都来自下一季。”\n\n——国际商业集团种源货栈交接簿"
  super_company_agriculture.1.a: "批准种源配送，选择接收地区。"
+ super_company_agriculture.1.random: "随机选址，立即向[SCOPE.sState('super_company_agriculture_selected_state').GetName]配送种源。"
  super_company_agriculture.2.t: "四季种子库：选择接收地区"
  super_company_agriculture.2.d: "请选择一个由本国完整拥有、已完成整合，并且仍缺少目标农业潜力的地区。每页最多四个地区，可翻页或返回重选。\n\n最终确认将一次补齐：小麦农场、畜牧场，以及咖啡、棉花、染料、鸦片、丝绸、糖料作物、茶、烟草、香蕉种植园，共十一种。已经齐全的地区不会列出。"
  super_company_agriculture.2.empty.d: "接收清单中的地区已失去资格，或已经拥有全部十一种目标潜力。种源箱将暂存货栈，本年度计划可以取消，等待以后重新选择。"

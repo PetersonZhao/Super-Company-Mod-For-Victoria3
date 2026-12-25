@@ -40,11 +40,13 @@ company_global_automotive_industries = {
 	}
 
 	prosperity_modifier = {
-		unit_army_offense_mult = 0.1
-		state_trade_advantage_mult = 0.3
-		building_rubber_plantation_throughput_add = 2.5
-		building_motor_industry_throughput_add = 1.5
-		building_automotive_industry_throughput_add = 1.25
+		unit_army_offense_mult = 0.8
+		state_trade_advantage_mult = 0.8
+		goods_output_rubber_mult = 2.5
+		goods_output_engines_mult = 3
+		goods_output_automobiles_mult = 1.25
+		goods_output_aeroplanes_mult = 1.25
+		goods_output_tanks_mult = 1.25
 	}
 
 	ai_will_do = { always = no }
@@ -130,22 +132,25 @@ company_international_commercial_group = {
 
 	prosperity_modifier = {
 		country_max_companies_add = 1
-		state_birth_rate_mult = 1
 		state_assimilation_mult = 0.9
 		country_influence_mult = 0.3
 		state_migration_pull_mult = 0.2
 		state_trade_advantage_mult = 0.2
-		building_rye_farm_throughput_add = 5
-		building_wheat_farm_throughput_add = 5
-		building_rice_farm_throughput_add = 5
-		building_maize_farm_throughput_add = 5
-		building_millet_farm_throughput_add = 5
-		building_livestock_ranch_throughput_add = 2
-		building_group_bg_plantations_throughput_add = 1.25
-		building_fishing_wharf_throughput_add = 1.25
-		building_food_industry_throughput_add = 1.0
-		building_textile_mill_throughput_add = 1.0
-		building_port_throughput_add = 1.25
+		goods_output_grain_mult = 5
+		goods_output_meat_mult = 2
+		goods_output_fabric_mult = 2
+		goods_output_coffee_mult = 2
+		goods_output_opium_mult = 2
+		goods_output_tea_mult = 2
+		goods_output_tobacco_mult = 2
+		goods_output_sugar_mult = 2
+		goods_output_fruit_mult = 2
+		goods_output_fish_mult = 2
+		goods_output_groceries_mult = 1.0
+		goods_output_liquor_mult = 1.0
+		goods_output_clothes_mult = 1.0
+		goods_output_luxury_clothes_mult = 1.0
+		goods_output_merchant_marine_mult = 2
 	}
 
 	ai_will_do = { always = no }
@@ -203,12 +208,14 @@ company_global_construction_group = {
 
 	prosperity_modifier = {
 		country_max_weekly_construction_progress_add = 15
-		building_construction_sector_throughput_add = 4
+		country_super_company_construction_output_mult = 4
 		state_construction_mult = 1
-		building_explosives_factory_throughput_add = 1.25
-		building_glassworks_throughput_add = 1.25
-		building_furniture_manufactory_throughput_add = 1.25
-		building_steel_mill_throughput_add = 1.25
+		goods_output_explosives_mult = 1.25
+		goods_output_glass_mult = 1.25
+		goods_output_porcelain_mult = 1.25
+		goods_output_furniture_mult = 1.25
+		goods_output_luxury_furniture_mult = 1.25
+		goods_output_steel_mult = 1.25
 	}
 
 	ai_will_do = { always = no }
@@ -266,7 +273,16 @@ company_military_industrial_complex = {
 	prosperity_modifier = {
 		unit_army_offense_mult = 1.0
 		unit_army_defense_mult = 1.0
+		unit_morale_loss_mult = -0.5
+		unit_supply_consumption_mult = -0.5
 		unit_naval_invasion_efficiency_mult = 0.6
+		ship_critical_hit_chance_mult = 1.0
+		ship_critical_hit_multiplier_mult = 1.0
+		ship_hit_points_max_mult = 1.0
+		ship_accuracy_mult = 0.5
+		ship_hull_damage_mult = 1.0
+		ship_armor_mult = 1.0
+		ship_crew_damage_mult = 1.0
 		interest_group_ig_armed_forces_pop_attraction_mult = 0.3
 		country_military_goods_cost_mult = -0.8
 		country_military_tech_spread_mult = 0.6
@@ -275,10 +291,11 @@ company_military_industrial_complex = {
 		country_ship_group_cruisers_construction_progress_max_mult = 0.6
 		country_ship_group_torpedo_craft_construction_progress_max_mult = 0.6
 		country_ship_group_supply_ships_construction_efficiency_add = 0.6
-		building_arms_industry_throughput_add = 1.25
-		building_artillery_foundry_throughput_add = 1.25
-		building_munition_plant_throughput_add = 1.25
-		building_shipyard_throughput_add = 1.25
+		goods_output_small_arms_mult = 1.25
+		goods_output_artillery_mult = 1.25
+		goods_output_ammunition_mult = 1.25
+		goods_output_clippers_mult = 1.25
+		goods_output_steamers_mult = 1.25
 	}
 
 	ai_will_do = { always = no }
@@ -336,10 +353,11 @@ company_petrochemical_giant = {
 		state_infrastructure_mult = 0.5
 		building_group_bg_infrastructure_construction_efficiency_add = 1.0
 		building_group_bg_infrastructure_employee_mult = -0.75
-		building_group_bg_oil_extraction_throughput_add = 2.5
-		building_synthetics_plant_throughput_add = 1.5
-		building_chemical_plant_throughput_add = 1.5
-		building_railway_throughput_add = 0.25
+		goods_output_oil_mult = 2.5
+		goods_output_dye_mult = 1.5
+		goods_output_silk_mult = 1.5
+		goods_output_fertilizer_mult = 1.5
+		goods_output_transportation_mult = 0.25
 	}
 
 	ai_will_do = { always = no }
@@ -406,9 +424,10 @@ company_international_financial_group = {
 		building_nationalization_investment_return_add = 0.1
 		country_government_dividends_reinvestment_add = 0.1
 		country_government_dividends_efficiency_add = 0.1
-		building_group_bg_logging_throughput_add = 2.0
-		building_paper_mill_throughput_add = 1.5
-		building_tooling_workshop_throughput_add = 1.5
+		goods_output_wood_mult = 2.0
+		goods_output_hardwood_mult = 2.0
+		goods_output_paper_mult = 1.5
+		goods_output_tools_mult = 1.5
 	}
 
 	ai_will_do = { always = no }
@@ -460,16 +479,17 @@ company_tech_industrial_group = {
 
 	prosperity_modifier = {
 		country_max_companies_add = 1
-		country_weekly_innovation_max_add = 20
+		country_weekly_innovation_max_add = 200
 		country_weekly_innovation_mult = 0.6
 		country_bureaucracy_mult = 0.2
 		country_influence_mult = 0.3
-		building_urban_center_throughput_add = 0.2
-		building_power_plant_throughput_add = 1.5
-		building_electrics_industry_throughput_add = 1.25
-		building_art_academy_throughput_add = 1.0
+		goods_output_services_mult = 0.2
+		goods_output_electricity_mult = 1.5
+		goods_output_telephones_mult = 1.25
+		goods_output_radios_mult = 1.25
+		goods_output_fine_art_mult = 1.0
 		building_group_bg_arts_employee_mult = -0.75
-		building_university_throughput_add = 1.0
+		country_super_company_university_output_mult = 1.0
 	}
 
 	ai_will_do = { always = no }
@@ -527,7 +547,12 @@ company_global_mining_resources_group = {
 	}
 
 	prosperity_modifier = {
-		building_group_bg_mining_throughput_add = 2.0
+		goods_output_coal_mult = 2.0
+		goods_output_iron_mult = 2.0
+		goods_output_lead_mult = 2.0
+		goods_output_sulfur_mult = 2.0
+		goods_output_gold_mult = 2.0
+		goods_output_copper_mult = 2.0
 		state_pollution_reduction_health_mult = -0.8
 	}
 

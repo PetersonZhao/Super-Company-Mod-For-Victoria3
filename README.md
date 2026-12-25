@@ -18,10 +18,10 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 ### 概览与安装
 
-- 模组版本：2.0.1；目标游戏版本：Victoria 3 1.15.0，元数据使用 `1.15.*`。已完成本地静态兼容检查，尚未完成 1.15 游戏内验收，详见 [1.15 兼容检查报告](COMPATIBILITY-1.15.md)。
+- 模组元数据版本为 2.0.1，支持 `1.15.*`。本次产量调整按 Victoria 3 1.15.3 的生产方式编写，尚未在游戏内验证。[原有兼容检查报告](COMPATIBILITY-1.15.md)记录的是 1.15.0。
 - 八家公司覆盖资源、基础工业、建设、消费、军工、能源、科研与金融，保留明显超模的强度。
-- 核心产业多数获得 +100% 至 +250% 吞吐量；当前脚本另为粮食农场提供 +500%、建设部门提供 +400%，完整数值见下表。
-- 产业链按公司职责分工，避免同一建筑重复叠加“建筑群 + 单体建筑”吞吐量，并保留价格、供需和扩建决策。
+- 八家公司的繁荣奖励覆盖 51 种商品。谷物产量 +500%，发动机产量 +300%，大部分其他商品产量 +100% 至 +250%。这些奖励不会按相同比例增加原料消耗。
+- 每种商品只由一家公司提供加成。公司繁荣时，全国生产这种商品的建筑都能受益，包括其他行业和自给建筑。例如，油井和捕鲸站生产的油都能获得石油化工巨头的加成。
 - 所有公司均为玩家专属，脚本使用 `ai_will_do = { always = no }`；年度项目也只面向玩家。
 
 将模组加入播放集并启用。全球汽车工业集团满足成立建筑条件即可成立，其余公司还需研究对应技术。所有公司均要求在任一州拥有至少一个达到 5 级的合格建筑；具体名单见各公司条目，扩展建筑不自动计入成立条件。
@@ -57,7 +57,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 以下逐项列出当前公司脚本的 `prosperity_modifier`，即公司繁荣加成。脚本值 `1.25` 表示 +125%，`2.5` 表示 +250%；没有百分号的数值是直接增加值。年度开发事件只要求公司已成立且仍然存在，**不要求繁荣**，也没有额外的事件科技门槛。
 
-本 README 的数值以当前脚本为准，已对齐早期独立说明与现有配置的差异：国际商业集团为五类粮食农场各 +500%、牧场 +200%、出生率 +100%；环球建设集团为建设部门 +400%、州建设力 +100%；矿业集团另含健康危害减免修饰项。此整合仅更新文档，不改动任何游戏数值。
+建造部门和大学的额外产出每月按建筑等级、满编率和当前原版生产方式的基础产出计算，分别提供额外建造力和每周创新力。繁荣状态、用工或生产方式变化在下一次月度检查时生效，公司解散时立即移除对应奖励。额外点数独立于已有的地区建造力效率和全国每周创新力加成。其他模组新增的生产方式需要单独适配。
 
 #### 1. 全球汽车工业集团
 
@@ -66,11 +66,11 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 橡胶种植园吞吐量 | +250% |
-| 发动机工业吞吐量 | +150% |
-| 汽车工业吞吐量 | +125% |
-| 陆军攻击力 | +10% |
-| 州贸易优势 | +30% |
+| 橡胶产量 | +250% |
+| 发动机产量 | +300% |
+| 汽车、飞机、坦克产量 | +125% |
+| 陆军攻击力 | +80% |
+| 州贸易优势 | +80% |
 
 **声望商品：** 福特汽车（原版）、希肖发动机（原版）、米其林橡胶，共 3 种。汽车和发动机使用原版商品 key、名称和图标。搭配当前版本的 Cheat Menu Pro 时，汽车的名贵变体总数为 3 种，符合引擎上限。Cheat Menu Pro 另增一种发动机名贵变体，使发动机合计 4 种，仍有兼容性冲突。
 
@@ -85,15 +85,14 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 粮食农场吞吐量：黑麦、小麦、水稻、玉米、黍类 | +500% |
-| 牧场吞吐量 | +200% |
-| 种植园建筑群吞吐量 | +125% |
-| 渔业吞吐量 | +125% |
-| 食品工业吞吐量 | +100% |
-| 纺织厂吞吐量 | +100% |
-| 港口吞吐量 | +125% |
+| 谷物产量 | +500% |
+| 肉类、织物产量 | +200% |
+| 咖啡、鸦片、茶叶、烟草、糖、水果产量 | +200% |
+| 鱼类产量 | +200% |
+| 加工食品、烈酒产量 | +100% |
+| 衣物、高档衣物产量 | +100% |
+| 商船产量 | +200% |
 | 最大公司数 | +1 |
-| 出生率 | +100% |
 | 同化 | +90% |
 | 影响力 | +30% |
 | 移民吸引力 | +20% |
@@ -113,6 +112,10 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 事件弹出时即保存国家级一次性标记，繁荣下降、公司解散重建、存读档均不重发。三项科技均已研究时不弹事件；事件待处理期间若其中一项完成，则仅跳过该项奖励。已有存档当前已繁荣且事件尚未触发时可在下一次每月检查触发，更新前已经结束的繁荣无法追溯；已触发过事件的存档不重置标记、不补发新增奖励；现有全民教育网络独立照常生效。
 
+**百年人口计划。** 玩家国家的国际商业集团首次在月度检查中达到繁荣时，首次选择全国出生率加成。此后每 **10 年** 重新选择**无加成、+10% 或 +100%**。每次选择前清除上期加成，超时默认无加成。轮换没有次数或年份上限，游戏超过百年后仍会继续。
+
+计划独立于“众资成业”和“全民教育网络”。集团失去繁荣或解散后，已启动的计划继续运行。解散重建和存读档均不会重置期数。更新前已有的存档，若集团当前繁荣，将在下次月度检查时启动计划。
+
 #### 3. 环球建设集团
 
 - **解锁技术：** 公司章程。
@@ -121,14 +124,14 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 玻璃、炸药、钢铁、家具吞吐量 | +125% |
-| 建设部门吞吐量 | +400% |
-| 州建设力 | +100% |
+| 玻璃、瓷器、炸药、钢、家具、高档家具产量 | +125% |
+| 建造部门基础建造力产出 | +400% |
+| 地区建造力效率 | +100% |
 | 每周最大建设进度 | +15 |
 
 **声望商品：** 蒂芙尼玻璃、精炼钢、迈森瓷器、时尚家具、英格兰家具、诺贝尔炸药，共 6 种。
 
-将建设投入品集中配平，连接钢铁、玻璃、炸药、家具与建设施工。当前建设部门和州建设力采用比旧说明更高的数值。
+每级满员建造部门按四种原版生产方式分别额外提供 8、20、40、60 点建造力。例如，钢框架建筑每级提供基础 10 点和额外 40 点，建材用量不会因这项奖励提高。
 
 #### 4. 军工联合体
 
@@ -138,10 +141,19 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 轻武器、火炮、弹药、造船厂吞吐量 | +125% |
+| 轻武器、火炮、弹药、帆船、蒸汽船产量 | +125% |
 | 陆军攻击力与防御力（各） | +100% |
+| 自身士气损失 | -50% |
+| 军队补给消耗 | -50% |
 | 军事商品成本 | -80% |
 | 海军入侵效率 | +60% |
+| 舰船致命一击概率（相对加成） | +100% |
+| 舰船致命一击伤害 | +100% |
+| 舰船最大生命值 | +100% |
+| 舰船精确性 | +50% |
+| 对船体伤害 | +100% |
+| 舰船装甲 | +100% |
+| 对船员伤害 | +100% |
 | 全国舰船建造效率 | +60% |
 | 主力舰、巡洋舰、鱼雷艇建造进度上限（各） | +60% |
 | 补给舰建造效率 | +60% |
@@ -160,9 +172,9 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 石油开采吞吐量 | +250% |
-| 化工厂与合成材料厂吞吐量（各） | +150% |
-| 铁路吞吐量 | +25% |
+| 油产量 | +250% |
+| 肥料、染料、丝绸产量 | +150% |
+| 运力产量 | +25% |
 | 基础设施行业建设效率 | +100% |
 | 基础设施行业雇员需求 | -75% |
 | 州基础设施 | +50% |
@@ -181,8 +193,8 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 伐木业吞吐量 | +200% |
-| 造纸厂与工具作坊吞吐量（各） | +150% |
+| 木材、硬木产量 | +200% |
+| 纸张、工具产量 | +150% |
 | 最大公司数 | +1 |
 | 税收收入 | +50,000 |
 | 贷款利率 | -10% |
@@ -194,7 +206,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 **声望商品：** 工艺纸品、精密工具（原版）、黄檀木、西伯利亚松木，共 4 种。1.15 新增菲斯卡工具后，搭配 Cheat Menu Pro 的月时计会使独立瑞士工具成为第 4 种工具变体，因此改用原版 `prestige_good_generic_tools`；当前组合下工具变体为 3 种。
 
-承担木材 → 纸张与工具链，以及金融和投资功能，并接收旧 MTM 的实业家支持度。旧版伐木业 +800% 已降为当前 +200%。
+国际金融集团为造纸厂和工艺装备工坊供应木材，同时支持金融、投资和实业家。
 
 #### 7. 科技工业集团
 
@@ -204,11 +216,11 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 发电厂吞吐量 | +150% |
-| 电气工业吞吐量 | +125% |
-| 艺术学院与大学吞吐量（各） | +100% |
+| 电力产量 | +150% |
+| 电话、无线电产量 | +125% |
+| 艺术品产量、大学基础创新力产出 | +100% |
 | 艺术学院雇员需求 | -75% |
-| 城市中心吞吐量 | +20% |
+| 服务产量 | +20% |
 | 最大公司数 | +1 |
 | 创新上限 | +20 |
 | 每周创新 | +60% |
@@ -227,12 +239,12 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 繁荣效果 | 数值 |
 |---|---|
-| 矿业建筑群吞吐量，含核心矿业及金矿 | +200% |
+| 铁、煤炭、铜、铅、硫磺、黄金产量 | +200% |
 | 污染对人群健康的危害减免 | -80% |
 
 **声望商品：** 厄勒格伦德精铁、西里西亚煤炭、极纯紫铜、力拓硫矿、布罗肯希尔铅矿，共 5 种。极纯紫铜使用 `prestige_good_copper`，绑定基础商品 `copper`，采用新增的 `prestige_good_copper.dds` 图标和标准 `0.1` 声望加成。
 
-作为铁、煤、铜、铅、硫与黄金等全产业链的资源底座，统一使用矿业建筑群加成，不再叠加“矿业群 + 单矿 + 金矿”多层吞吐量。健康危害减免一项按当前脚本原值 `state_pollution_reduction_health_mult = -0.8` 列出。
+黄金产量加成也适用于金矿场。金矿的铸币、港口和铁路的基础设施、造船厂的船舶建造力不会随商品产量同比增加。健康危害减免仍沿用 `state_pollution_reduction_health_mult = -0.8`。
 
 
 <a id="zh-chains"></a>
@@ -241,18 +253,22 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 | 上游供给 | 中游加工 | 下游需求与支持 |
 |---|---|---|
-| 矿业建筑群 +200% | 钢铁、玻璃、炸药、家具各 +125% | 建设部门 +400%，州建设力 +100% |
-| 橡胶 +250% | 发动机 +150% | 汽车 +125% |
-| 石油 +250% | 化工、合成材料各 +150% | 铁路 +25%，基础设施行业建设效率 +100%、雇员需求 -75% |
-| 粮食农场 +500%，牧场 +200%，种植园与渔业各 +125% | 食品、纺织各 +100% | 人口消费与贸易，港口 +125% |
+| 六种矿产品各 +200% | 钢、玻璃、炸药、家具各 +125% | 建造部门基础产出 +400%，地区建造力效率 +100% |
+| 橡胶 +250% | 发动机 +300% | 汽车 +125% |
+| 油 +250% | 肥料、染料、丝绸各 +150% | 运力 +25%，基础设施行业建设效率 +100%、雇员需求 -75% |
+| 谷物 +500%，肉类、织物、鱼类各 +200% | 加工食品、衣物各 +100% | 商船 +200% |
 | 木材 +200% | 纸张、工具各 +150% | 行政、建设与工业维护 |
-| 建设与石化链提供军工投入品 | 武器、火炮、弹药、造船各 +125% | 陆海军战略加成 |
+| 建设与石化链提供军工投入品 | 轻武器、火炮、弹药、帆船、蒸汽船各 +125% | 陆海军战略加成 |
 
-多数产业链保持上游供给强于加工与消费端；粮食和建设使用当前脚本中的更高数值。铁路依靠低成本扩建形成规模，矿业使用统一建筑群加成，避免旧版多重叠层。
+同一建筑的各类产品按各自的商品加成计算。例如，国际商业集团繁荣时，黑麦农场的谷物产量 +500%，烈酒产量 +100%。染料、丝绸和肥料统一由石油化工巨头提供加成。
 
 <a id="zh-events"></a>
 
 ### 七个年度开发事件
+
+**随机选址**就在年度提案上。每次提案从全国符合该项目条件的州中随机抽取一个，按钮上显示州名。垦殖、农业、林业、橡胶和石油项目点击后立即生效。矿业和海洋开发只随机地点，选定矿种或作业类型后立即生效。选类型时也可以返回手动选州。
+
+下文各项目的分步流程适用于手动选址。
 
 | 已成立且仍存在的公司 | 事件 | 每年选择一个州后的永久效果 |
 |---|---|---|
@@ -329,7 +345,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 2. 选择单位为州，只允许本国**完整拥有且已完成整合**的州；未整合州、外国州和分割州不能选择。土地与资源上限作用于整个州地区，因此排除分割州，以保证增加量属于本国。
 3. 资源项目可从零建立新的 50 级资源潜力；海洋开发另须满足两种建筑共同的原版临海条件。新增建筑继续遵循原版解锁科技，包括橡胶加工、抽油机、航海术，以及铜矿所需的竖井开采。
 4. 首次提案在成立公司后的下一次符合条件的年度国家检查触发，**不固定为 1 月 1 日**。各项目每年独立提供一次机会，五家相关公司同时存在且地区合格时，七个项目可分别使用。
-5. 每页最多四个州，支持前后翻页和返回重选；矿业可重选矿种，海洋开发可重选作业类型。最终确认时使用开发机会并改变土地或资源。
+5. 手动选址时，每页最多四个州，可以前后翻页、返回重选或改选矿种和海洋作业类型。最终确认后项目才会生效。
 6. 名单基于本次计划建立的候选州。打开选择页时重新过滤原始名单，失去或不再符合条件的州被移除；名单缩短导致当前页失效时返回第一页。
 7. 确认前再次检查公司、州归属、完整持有、整合状态和有效资源选择；海洋开发同时复核临海条件。条件失效时可返回重选或暂缓。
 8. 所有阶段均可暂缓，**超时也默认暂缓**，不会自动开发。完成或暂缓后当年不再发放；已有未处理提案时不重复发放。
@@ -346,7 +362,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 - 2.0.1 对照本地 1.15.0 文件核对了加成、建筑、科技、人物模板、事件引用与图片路径，并修复名贵杂货和工具的变体超限。删除冗余且乱码的全局语言列表覆盖，统一脚本 UTF-8 BOM；详细结果及游戏内待验项目见 [检查报告](COMPATIBILITY-1.15.md)。
 - 不再覆盖原版 `goods` 文件，因此与修改商品、运输力、电力和生活需求的模组更容易共存。公司类型与自有声望商品仍可能和使用相同 key 的模组发生覆盖冲突。
-- 1.13 已弃用的 `manowars` / `ironclads` 声望商品绑定、旧军用造船厂与葡萄种植园 key，以及 12 个失效 modifier 已移除。钢铁、家具、造船修饰符采用 1.13 的单数 building key。
+- 模组独立补齐了 31 种商品的产量百分比修正，在六种语言下复用原版商品产出名称与说明。与其他模组同时定义同名修正时，需留意加载顺序和显示文本。
 - MTM 公司已完全删除，其仍有意义的发动机、港口商船、造船海军、军事科技、创新、公司槽和实业家效果已按职责并入八家公司，不提供旧存档兼容壳。
 - 年度项目只在独立文件中向 `on_yearly_pulse_country` 的 `on_actions` 列表追加各自钩子，不重新定义原版钩子的 `trigger` 或 `effect`。
 - 永久教育计划使用独立的 `super_company_education` 修正、触发器、效果与本地化文件，向每月国家检查、州整合和州易主钩子追加动作；不依赖临时的 `prosperity_modifier`，不覆盖原版钩子的效果。
@@ -357,7 +373,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 - 橡胶与油井通过 `bg_extraction` 继承 `capped_by_resources`。不调用 `force_resource_discovery`，避免顺带发现原有地下储量，混淆指定的 50 级增量。真实游戏中仍需核对资源上限和发现机制的交互。
 - 年度事件均提供简体中文与英文本地化；本 README 也完整提供这两种语言。
 
-| 项目文件前缀 | 资源建筑 key | 事件流程编号 |
+| 项目文件前缀 | 资源建筑 key | 手动选址事件流程编号 |
 |---|---|---|
 | `super_company_reclamation` | 可耕土地，不对应新建筑 | `.1` 提案 → `.2` 选州 → `.3` 确认 |
 | `super_company_agriculture` | 小麦、畜牧及九类种植园，共 11 种 | `.1` 提案 → `.2` 选州 → `.3` 确认 |
@@ -367,7 +383,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 | `super_company_oil` | `building_oil_rig` | `.1` 提案 → `.2` 选州 → `.3` 确认 |
 | `super_company_fisheries` | `building_fishing_wharf` / `building_whaling_station` | `.1` 提案 → `.2` 筛选临海州 → `.4` 选作业类型 → `.3` 签署 |
 
-完整事件编号由前缀和后缀组成，例如 `super_company_reclamation.1`。后续事件依赖前序提案创建的名单和上下文，不应单独触发。各项目文件分别位于 `common/on_actions`、`common/scripted_triggers`、`common/scripted_effects`、`events` 和 `localization`。
+随机选址在 `.1` 直接完成，矿业和海洋开发从 `.1` 跳到 `.4` 选择类型后完成。完整事件编号由前缀和后缀组成，例如 `super_company_reclamation.1`。后续事件依赖前序提案创建的名单和上下文，不应单独触发。各项目文件分别位于 `common/on_actions`、`common/scripted_triggers`、`common/scripted_effects`、`events` 和 `localization`。
 
 <a id="zh-validation"></a>
 
@@ -376,7 +392,7 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 当前已做脚本结构、本地化与流程模拟检查；它们不能代替游戏引擎验收。更新模组后重新启动游戏，并核对：
 
 1. 未成立对应公司时不触发；成立后在年度检查获得提案；七个项目同时存在时进度互不影响。
-2. 名单只包含本国完整拥有的已整合州。候选州超过四个时，检查前后翻页、返回重选、最后一页不足四个，以及没有漏项或重复。
+2. 检查随机选址只给按钮上显示的州发放一次奖励，矿业和海洋开发在选定类型后直接生效。返回手动选址后仍需最终确认。名单只包含本国完整拥有的已整合州。候选州超过四个时，检查前后翻页、返回重选、最后一页不足四个，以及没有漏项或重复。
 3. 垦殖确认前后，所选州可耕土地准确增加 100，其他州不变。
 4. 林业准确增加 50 级伐木资源。六种矿产分别测试，每次只增加所选矿种 50 级；黄金应增加可建金矿上限，不出现淘金地或等待发现。
 5. 橡胶与油井分别在无资源、已有资源、仍有未发现储量的州测试，确认对应可开发上限准确增加 50，未改变其他州、资源或原有地下储量。
@@ -392,6 +408,8 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 13. 国际商业集团未繁荣或股份公司、银行业、中央银行均已研究时不弹研究事件；首次符合条件的每月检查只弹一次。以无费用修正的国家核对三项科技各由 0% 增至 80%，已有至少 20% 时足以完成；任意一项已完成时，其余未完成项仍正常获得奖励。事件未处理时经过新的月度检查、再次繁荣、解散重建与存读档均不得重复发放。科技在事件处理前自然完成时仅跳过对应奖励。
 
 14. 海洋开发名单只列出本国完整拥有、已整合的临海州；使用内陆州、临湖州、未整合州、分割州与外国州核对筛选。分别选择渔业码头、捕鲸站，验证对应上限准确增加 50；检查零资源海岸、已有建筑已达上限的海岸、航海术研究前后、翻页时名单缩短、确认前失去资格，以及与垦殖项目并行的独立年度记录。
+
+15. 用三项科技均已研究的国家验证百年人口计划。首次繁荣时应能选择三档，集团自身不再增加出生率。依次试选 +100%、无加成、+10% 和超时，检查十年轮换时旧加成清除，解散重建和读档不重置计划。延长游戏时间后，检查第 100 年和第 110 年仍各有一次选择。
 
 真实游戏中的首任任命、头像、资源变更、发现机制、弹窗排版与存读档表现仍待验收。版本历史参见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -409,10 +427,10 @@ An intentionally overpowered company mod for Victoria 3 1.15, with eight player-
 
 ### Overview and installation
 
-- Mod version: 2.0.1. Target game version: Victoria 3 1.15.0; metadata supports `1.15.*`. Local static compatibility checks are complete; 1.15 in-game validation is still pending. See the [compatibility report](COMPATIBILITY-1.15.md).
+- The mod metadata lists version 2.0.1 and supports `1.15.*`. The output changes use Victoria 3 1.15.3 production methods and still need in-game verification. The [earlier compatibility report](COMPATIBILITY-1.15.md) covers 1.15.0.
 - Eight companies cover resources, basic industry, construction, consumer goods, armaments, energy, research, and finance, with intentionally overpowered bonuses.
-- Most core industries receive +100% to +250% throughput. The current script also grants +500% to grain farms and +400% to construction sectors; all values are listed below.
-- Companies have distinct supply-chain roles. The design avoids duplicated building-group and individual-building throughput stacking while retaining prices, supply constraints, and expansion decisions.
+- Prosperity bonuses cover 51 goods. Grain output rises by 500%, engine output by 300%, and most other output by 100% to 250%. These bonuses do not increase input requirements.
+- Each good receives a bonus from one company. All domestic producers of that good benefit while the company is prosperous, including subsistence buildings. For example, the oil bonus applies to both oil rigs and whaling stations.
 - All companies are player-only through `ai_will_do = { always = no }`. Annual development projects also require a player country.
 
 Add the mod to an enabled playset. Global Automotive Industries can be established once its building requirement is met; other companies also require their listed technology. Every company requires at least one qualifying building at level 5 in any one state. See each company’s qualifying list; extension buildings do not automatically count toward establishment.
@@ -448,7 +466,7 @@ Implementation uses `super_company_founders` character templates, appended estab
 
 The tables cover every entry in the current company scripts’ `prosperity_modifier` blocks: these are **company prosperity bonuses**. Script values `1.25` and `2.5` mean +125% and +250%; entries without a percent sign are flat additions. Annual development events require an established, existing company, **not prosperity**, and add no event-specific technology requirement.
 
-This README follows the current scripts where they differ from the earlier standalone notes: the International Commercial Group grants +500% to each of five grain farm types, +200% to livestock ranches, and +100% birth rate; the Global Construction Group grants +400% construction sector throughput and +100% state construction efficiency. The mining company also has a health-effects-reduction modifier. This consolidation changes documentation only, not gameplay values.
+Each month the mod calculates extra construction and weekly innovation from building levels, staffing and the base output of active vanilla production methods. Changes in prosperity, staffing or methods take effect at the next monthly check. Disbanding the company removes its bonus immediately. Existing state construction efficiency and national weekly innovation bonuses remain separate. New production methods from other mods need explicit support.
 
 #### 1. Global Automotive Industries
 
@@ -457,11 +475,11 @@ This README follows the current scripts where they differ from the earlier stand
 
 | Prosperity effect | Value |
 |---|---|
-| Rubber plantation throughput | +250% |
-| Motor industry throughput | +150% |
-| Automotive industry throughput | +125% |
-| Army offense | +10% |
-| State trade advantage | +30% |
+| Rubber output | +250% |
+| Engine output | +300% |
+| Automobile, aeroplane and tank output | +125% |
+| Army offense | +80% |
+| State trade advantage | +80% |
 
 **Prestige goods:** Ford Automobiles (vanilla), Schichau Engines (vanilla), Michelin Rubber (3 goods). Automobiles and engines use vanilla good keys, names, and icons. With the current version of Cheat Menu Pro, there are three prestige automobile variants, within the engine limit. Cheat Menu Pro also adds a prestige engine variant, bringing engines to four; that compatibility conflict remains.
 
@@ -476,15 +494,14 @@ The rubber → engines → automobiles chain uses stronger upstream supply to su
 
 | Prosperity effect | Value |
 |---|---|
-| Grain farm throughput: rye, wheat, rice, maize, and millet | +500% |
-| Livestock ranch throughput | +200% |
-| Plantation building-group throughput | +125% |
-| Fishing wharf throughput | +125% |
-| Food industry throughput | +100% |
-| Textile mill throughput | +100% |
-| Port throughput | +125% |
+| Grain output | +500% |
+| Meat and fabric output | +200% |
+| Coffee, opium, tea, tobacco, sugar and fruit output | +200% |
+| Fish output | +200% |
+| Groceries and liquor output | +100% |
+| Clothes and luxury clothes output | +100% |
+| Merchant marine output | +200% |
 | Maximum companies | +1 |
-| Birth rate | +100% |
 | Assimilation | +90% |
 | Influence | +30% |
 | Migration attraction | +20% |
@@ -504,6 +521,10 @@ The country unlock and state modifiers are saved. Loss of prosperity or company 
 
 A country marker is saved when the event opens, preventing repeat events after prosperity loss, dissolution, re-establishment, or save/load. No event appears if all three technologies are researched; research completing while the popup is pending skips only that technology's award. Currently prosperous existing saves with an unused milestone qualify at their next monthly check; prosperity that ended before this update cannot be reconstructed. Previously triggered events retain their marker and receive no retroactive additional award. The Universal Education Network continues independently.
 
+**Hundred-Year Population Plan.** The first monthly check that finds the player's International Commercial Group prosperous opens a national choice of **no birth rate bonus, +10% or +100%**. The previous bonus clears before each review. A timeout grants no bonus for that term. Reviews repeat every **10 years** without a limit, including in campaigns lasting more than a century.
+
+The plan runs independently of Capital in Common and the Universal Education Network. It continues after loss of prosperity or dissolution. Re-establishing the company or reloading a save preserves the current term. Existing saves with a prosperous group qualify at the next monthly check.
+
 #### 3. Global Construction Group
 
 - **Technology:** Corporate Charters.
@@ -512,14 +533,14 @@ A country marker is saved when the event opens, preventing repeat events after p
 
 | Prosperity effect | Value |
 |---|---|
-| Glassworks, explosives, steel, and furniture throughput | +125% |
-| Construction sector throughput | +400% |
+| Glass, porcelain, explosives, steel, furniture and luxury furniture output | +125% |
+| Base construction from construction sectors | +400% |
 | State construction efficiency | +100% |
 | Maximum weekly construction progress | +15 |
 
 **Prestige goods:** Tiffany Glass, Refined Steel, Meissen Porcelain, Stylish Furniture, English Upholstery, Nobel Explosives (6 goods).
 
-Coordinates construction inputs across steel, glass, explosives, furniture, and construction sectors. Construction sector and state construction bonuses are higher in the current script than in the earlier standalone notes.
+Each fully staffed construction sector level adds 8, 20, 40 or 60 points depending on its production method. Steel-frame construction, for example, provides 10 base points and 40 extra points per level without using additional materials for the bonus.
 
 #### 4. Military Industrial Complex
 
@@ -529,10 +550,19 @@ Coordinates construction inputs across steel, glass, explosives, furniture, and 
 
 | Prosperity effect | Value |
 |---|---|
-| Arms, artillery, ammunition, and shipyard throughput | +125% |
+| Small arms, artillery, ammunition, clipper and steamer output | +125% |
 | Army offense and defense, each | +100% |
+| Unit morale loss | -50% |
+| Unit supply consumption | -50% |
 | Military goods cost | -80% |
 | Naval invasion efficiency | +60% |
+| Ship critical hit chance (relative bonus) | +100% |
+| Ship critical hit damage | +100% |
+| Maximum ship hit points | +100% |
+| Ship accuracy | +50% |
+| Damage to hull | +100% |
+| Ship armor | +100% |
+| Damage to crew | +100% |
 | National ship construction efficiency | +60% |
 | Construction progress cap for capital ships, cruisers, and torpedo craft, each | +60% |
 | Supply ship construction efficiency | +60% |
@@ -551,9 +581,9 @@ Supplies small arms, artillery, ammunition, and ships, and absorbs MTM’s shipb
 
 | Prosperity effect | Value |
 |---|---|
-| Oil extraction throughput | +250% |
-| Chemical and synthetics plant throughput, each | +150% |
-| Railway throughput | +25% |
+| Oil output | +250% |
+| Fertilizer, dye and silk output | +150% |
+| Transportation output | +25% |
 | Infrastructure building-group construction efficiency | +100% |
 | Infrastructure building-group employee requirements | -75% |
 | State infrastructure | +50% |
@@ -572,8 +602,8 @@ Connects oil to chemicals and synthetic materials while supporting rail transpor
 
 | Prosperity effect | Value |
 |---|---|
-| Logging building-group throughput | +200% |
-| Paper mill and tooling workshop throughput, each | +150% |
+| Wood and hardwood output | +200% |
+| Paper and tool output | +150% |
 | Maximum companies | +1 |
 | Tax income | +50,000 |
 | Loan interest rate | -10% |
@@ -585,7 +615,7 @@ Connects oil to chemicals and synthetic materials while supporting rail transpor
 
 **Prestige goods:** Craft Paper, Precision Tools (vanilla), Rosewood, Siberian Pine (4 goods). With Fiskars Tools added in 1.15, standalone Swiss Tools plus Cheat Menu Pro's Moon Clock would register four tool variants. Reusing vanilla `prestige_good_generic_tools` keeps the current combined count at three.
 
-Handles the timber → paper and tools chain, finance, and investment, including MTM’s former Industrialist approval bonus. The old +800% logging bonus is now +200%.
+The group supplies timber to paper mills and tooling workshops and supports finance, investment and the Industrialists.
 
 #### 7. Tech Industrial Group
 
@@ -595,11 +625,11 @@ Handles the timber → paper and tools chain, finance, and investment, including
 
 | Prosperity effect | Value |
 |---|---|
-| Power plant throughput | +150% |
-| Electrics industry throughput | +125% |
-| Arts academy and university throughput, each | +100% |
+| Electricity output | +150% |
+| Telephone and radio output | +125% |
+| Fine art output and base innovation from universities | +100% |
 | Arts academy employee requirements | -75% |
-| Urban center throughput | +20% |
+| Services output | +20% |
 | Maximum companies | +1 |
 | Innovation cap | +20 |
 | Weekly innovation | +60% |
@@ -618,12 +648,12 @@ Connects power to electrical industry and supports universities, innovation, and
 
 | Prosperity effect | Value |
 |---|---|
-| Mining building-group throughput, including the core mines and gold mines | +200% |
+| Iron, coal, copper, lead, sulfur and gold output | +200% |
 | Pollution Health Effects Reduction | -80% |
 
 **Prestige goods:** Oregrounds Iron, Silesian Coal, Ultra-Pure Copper, Rio Tinto Sulfur, Broken Hill Lead (5 goods). Ultra-Pure Copper uses `prestige_good_copper`, base good `copper`, the supplied `prestige_good_copper.dds` icon, and the standard `0.1` prestige bonus.
 
-Provides the iron, coal, copper, lead, sulfur, and gold resource base for the other chains. A single mining building-group modifier replaces stacked group, individual-mine, and gold-mine throughput bonuses. The health-effects-reduction entry is recorded exactly as configured: `state_pollution_reduction_health_mult = -0.8`.
+Gold fields also benefit from the gold output bonus. Goods bonuses do not scale minting, infrastructure from ports and railways, or ship construction points. The health effect remains `state_pollution_reduction_health_mult = -0.8`.
 
 
 <a id="en-chains"></a>
@@ -632,18 +662,22 @@ Provides the iron, coal, copper, lead, sulfur, and gold resource base for the ot
 
 | Upstream supply | Processing | Downstream demand and support |
 |---|---|---|
-| Mining building group +200% | Steel, glass, explosives, and furniture +125% each | Construction sectors +400%; state construction efficiency +100% |
-| Rubber +250% | Engines +150% | Automobiles +125% |
-| Oil +250% | Chemicals and synthetics +150% each | Railways +25%; infrastructure construction efficiency +100%, staffing -75% |
-| Grain farms +500%, livestock +200%, plantations and fishing +125% each | Food and textiles +100% each | Population consumption and trade; ports +125% |
+| Six mining goods +200% each | Steel, glass, explosives and furniture +125% each | Base construction from sectors +400%, state construction efficiency +100% |
+| Rubber +250% | Engines +300% | Automobiles +125% |
+| Oil +250% | Fertilizer, dye and silk +150% each | Transportation +25%, infrastructure construction efficiency +100%, staffing -75% |
+| Grain +500%, meat, fabric and fish +200% each | Groceries and clothes +100% each | Merchant marine +200% |
 | Timber +200% | Paper and tools +150% each | Administration, construction, and industrial maintenance |
-| Construction and petrochemical chains supply military inputs | Arms, artillery, ammunition, and shipbuilding +125% each | Army and navy strategic bonuses |
+| Construction and petrochemical chains supply military inputs | Small arms, artillery, ammunition, clippers and steamers +125% each | Army and navy strategic bonuses |
 
-Most chains keep upstream supply stronger than processing and consumption, while grain and construction use the higher values in the current script. Railways scale through cheaper expansion, and mining uses one building-group bonus instead of the former stacked modifiers.
+Each product of a building uses its own goods bonus. For instance, a rye farm gets +500% grain and +100% liquor while the International Commercial Group is prosperous. The Petrochemical Giant supplies all dye, silk and fertilizer bonuses.
 
 <a id="en-events"></a>
 
 ### Seven annual development events
+
+Each annual proposal displays a **random site** drawn from all eligible states in your country. Clicking it immediately completes reclamation, agriculture, forestry, rubber or oil development. For mining and marine development, you choose the mineral or operation and the effect applies immediately. You can also return to manual state selection before choosing a type.
+
+The step-by-step flows below describe manual site selection.
 
 | Established company that must still exist | Event | Permanent effect in one chosen state each year |
 |---|---|---|
@@ -720,7 +754,7 @@ Flow: annual proposal → paginated state selection → review the deployment in
 2. Selection operates at state level. Only **fully incorporated states whose entire state region belongs to our country** are eligible. Foreign, unincorporated, and split states are excluded. Land and resource potential belong to the whole state region, so excluding split states keeps the full increase inside our country.
 3. Resource projects can create 50 levels of potential from zero; marine development also requires the sea-adjacency condition shared by both vanilla buildings. Buildings follow normal technology requirements, including Rubber Mastication, Pumpjacks, Navigation, and Shaft Mining for copper mines.
 4. The first proposal appears at the next eligible annual country check after establishment, **not necessarily January 1**. Each project offers its own opportunity each year; all seven can be used independently when the five relevant companies exist and eligible states are available.
-5. Each page shows at most four states, with forward/back navigation and reselection. Mining allows mineral reselection, and marine development allows operation reselection. Final approval uses the opportunity and grants the land or resource capacity.
+5. Manual selection shows up to four states per page. You can go back to change the state, mineral or marine operation before final approval.
 6. Candidates come from the list created for the current plan. Each selection page filters that original list again, removing lost or ineligible states. If the list shrinks beyond the current page, it returns to page one.
 7. Final approval rechecks the company, ownership, complete possession, incorporation, and valid resource choice. Marine development also rechecks sea adjacency. Changed conditions allow target reselection or postponement.
 8. Every stage allows postponement. **Timeout defaults to postponement**, never automatic development. Completion or cancellation prevents another offer that year; unresolved proposals also prevent duplicates.
@@ -737,7 +771,7 @@ For the All-Season Seed Bank, also check that all eleven target potentials are p
 
 - Version 2.0.1 checks modifiers, buildings, technologies, character templates, event references and texture paths against local 1.15.0 data, and fixes prestige groceries and tool variant limits. It removes a redundant corrupted global language-list override and standardizes script UTF-8 BOM encoding. See the [compatibility report](COMPATIBILITY-1.15.md) for results and pending in-game checks.
 - The mod no longer overrides vanilla `goods` files, improving coexistence with mods that change goods, transportation, electricity, or needs. Company types and custom prestige goods can still conflict with mods using the same keys.
-- Removed content includes deprecated `manowars` / `ironclads` prestige-good bindings, obsolete military-shipyard and vineyard keys, and 12 invalid modifiers. Steel, furniture, and shipyard modifiers use the singular building keys required by 1.13.
+- The mod defines 31 additional percentage output modifiers. All six languages reuse the base game’s output labels and descriptions. Check load order and tooltips if other mods define the same keys.
 - MTM has been removed completely. Its useful engine, port and merchant-shipping, shipbuilding and naval, military-tech, innovation, company-slot, and Industrialist effects have been redistributed by company role. No legacy-save compatibility shell is provided.
 - Independent annual-project files append their own actions to `on_yearly_pulse_country` through its `on_actions` list. They do not redefine the vanilla pulse’s `trigger` or `effect` blocks.
 - The permanent education program has separate `super_company_education` modifiers, triggers, effects, and localization. It appends actions to monthly country, state-incorporation, and state-ownership-change hooks, independently of the temporary `prosperity_modifier`, without overriding vanilla hook effects.
@@ -748,7 +782,7 @@ For the All-Season Seed Bank, also check that all eleven target potentials are p
 - Rubber and oil inherit `capped_by_resources` through `bg_extraction`. The projects do not call `force_resource_discovery`, avoiding incidental discovery of existing underground reserves that could obscure the intended 50-level increase. Real engine interaction between capacity and discovery still needs validation.
 - Every annual event has Simplified Chinese and English localization. This README provides both languages in full.
 
-| Project file prefix | Resource building key | Event flow |
+| Project file prefix | Resource building key | Manual event flow |
 |---|---|---|
 | `super_company_reclamation` | Arable land, not a new building | `.1` proposal → `.2` state selection → `.3` confirmation |
 | `super_company_agriculture` | Wheat, livestock, and nine plantation types: 11 potentials | `.1` proposal → `.2` state selection → `.3` confirmation |
@@ -758,7 +792,7 @@ For the All-Season Seed Bank, also check that all eleven target potentials are p
 | `super_company_oil` | `building_oil_rig` | `.1` proposal → `.2` state selection → `.3` confirmation |
 | `super_company_fisheries` | `building_fishing_wharf` / `building_whaling_station` | `.1` proposal → `.2` filtered coastal-state selection → `.4` operation choice → `.3` signature |
 
-Combine a prefix and suffix to form a full event ID, such as `super_company_reclamation.1`. Follow-up events require candidate lists and context created by the proposal and should not be triggered individually. Project files live under `common/on_actions`, `common/scripted_triggers`, `common/scripted_effects`, `events`, and `localization`.
+Random projects finish in `.1`, except mining and marine development, which go from `.1` to `.4` for the final choice. Combine a prefix and suffix to form a full event ID, such as `super_company_reclamation.1`. Follow-up events require candidate lists and context created by the proposal and should not be triggered individually. Project files live under `common/on_actions`, `common/scripted_triggers`, `common/scripted_effects`, `events`, and `localization`.
 
 <a id="en-validation"></a>
 
@@ -767,7 +801,7 @@ Combine a prefix and suffix to form a full event ID, such as `super_company_recl
 Script structure, localization, and workflow simulations have been checked. They do not replace engine validation. Restart the game with the updated mod and verify:
 
 1. No proposal without the corresponding company; annual proposals after establishment; independent progress when all seven projects are available.
-2. Only fully owned, incorporated states appear. With more than four candidates, test forward/back navigation, reselection, a partially filled final page, and no omitted or repeated states.
+2. Check that the random option awards only the displayed state, once. Mining and marine development should complete as soon as a type is chosen. Returning to manual selection should restore final review. Only fully owned, incorporated states appear. With more than four candidates, test forward/back navigation, reselection, a partially filled final page, and no omitted or repeated states.
 3. Reclamation adds exactly 100 arable land to the selected state, leaving other states unchanged.
 4. Forestry adds exactly 50 levels of logging capacity. Test all six minerals separately: each adds 50 only to its selected mineral. Gold increases gold-mine capacity without gold fields or a discovery wait.
 5. Test rubber and oil in states with no resource, existing resources, and undiscovered reserves. Confirm the target capacity increases by exactly 50, without changing other states, resources, or existing underground reserves.
@@ -783,6 +817,8 @@ Script structure, localization, and workflow simulations have been checked. They
 13. No research event before the International Commercial Group is prosperous or after all three of Joint-Stock Companies, Banking, and Central Banking are researched. The first eligible monthly check produces one event. Without cost modifiers, verify each technology rises from 0% to 80%, or completes from at least 20%. If any are complete, the remaining technologies must still receive their awards. Further monthly checks while pending, renewed prosperity, dissolution and re-establishment, and save/load must not duplicate it. Research completing before the option is resolved must skip only that technology's award.
 
 14. Marine development lists fully owned, incorporated, sea-adjacent states. Test the filter with inland, lakeside, unincorporated, split, and foreign states. Each operation must add exactly 50 levels to its own capacity. Check zero-resource coasts, fully built coasts, before and after researching Navigation, shrinking lists during pagination, targets losing eligibility before confirmation, and independent annual records alongside reclamation.
+
+15. Test the Hundred-Year Population Plan with all three technologies researched. First prosperity should offer three choices without a separate company birth rate bonus. Try +100%, no bonus, +10%, and a timeout in sequence. Check that old bonuses clear at each ten-year boundary and that re-establishment and reload preserve the schedule. In an extended campaign, verify that reviews continue at years 100 and 110.
 
 Actual founder appointments, portraits, resource changes, discovery interaction, popup layout, and save/load behavior still require in-game acceptance testing. See [CHANGELOG.md](CHANGELOG.md) for version history.
 

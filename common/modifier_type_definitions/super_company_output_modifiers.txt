@@ -1,0 +1,234 @@
+﻿# Non-goods rates are read by the monthly country script values.
+country_super_company_construction_output_mult = {
+	script_only = yes
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+country_super_company_university_output_mult = {
+	script_only = yes
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+# Only goods missing a percentage type in Victoria 3 1.15.3.
+REPLACE_OR_CREATE:goods_output_clothes_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_coal_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_coffee_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_copper_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_dye_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_explosives_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_fertilizer_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_fish_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_furniture_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_glass_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_gold_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_grain_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_groceries_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_iron_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_lead_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_luxury_clothes_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_luxury_furniture_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_meat_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_merchant_marine_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_opium_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_paper_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_porcelain_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_rubber_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_services_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_steel_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_sulfur_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_tea_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_telephones_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_tobacco_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_transportation_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
+REPLACE_OR_CREATE:goods_output_wood_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}

@@ -1,5 +1,26 @@
 # Super Company - Changelog
 
+## Unreleased - Hundred-Year Population Plan
+
+- Replaced the International Commercial Group's automatic +100% birth rate bonus with a player choice at first prosperity. Each decade offers no bonus, +10% or +100% nationwide. A timeout gives no bonus for that decade.
+- The plan continues independently of company prosperity and the research milestone. Reviews repeat every ten years without an end date, including in extended campaigns. Added Simplified Chinese and English text.
+
+## Unreleased - Random project sites
+
+- All seven annual proposals now show a randomly selected eligible state. Accepting it completes the project immediately. For mining and marine development, choosing the mineral or operation completes the project. Manual selection keeps its final review, and timeouts still postpone development.
+
+## Unreleased - Military Industrial Complex bonuses
+
+- While prosperous, the Military Industrial Complex grants +100% each to ship critical hit chance, damage to hull, ship armor and damage to crew. The critical hit bonus scales the base chance.
+- The same prosperity bonus reduces unit morale loss and supply consumption by 50% each. It increases ship critical hit damage and maximum hit points by 100% each and ship accuracy by 50%.
+
+## Unreleased - Company output bonuses
+
+- Replaced 36 prosperity throughput bonuses across eight companies. Each of 51 goods receives one nationwide output bonus without a matching increase in inputs. Different producers of the same good share the bonus.
+- Added the 31 percentage modifier types missing from the vanilla 1.15.3 scripts and their six-language tooltips. No other mod is required.
+- The Global Construction Group adds 400% of staffed construction sectors’ base construction. The Tech Industrial Group adds 100% of staffed universities’ base innovation. These points refresh monthly using vanilla production methods and clear on disbandment. Existing efficiency and innovation modifiers remain in place.
+- Merchant marine, transportation, gold, clippers and steamers have goods bonuses. These bonuses do not multiply infrastructure, minting or ship construction points.
+
 ## Unreleased - Automotive Technology Requirement
 
 - Removed Global Automotive Industries' Combustion Engine requirement from both the unlock and establishment checks. Its existing level-5 founding-building requirement still applies. Updated the Chinese and English README.

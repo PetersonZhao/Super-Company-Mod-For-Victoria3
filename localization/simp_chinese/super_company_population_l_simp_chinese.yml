@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ super_company_population.1.t: "国际商业集团：百年人口计划"
+ super_company_population.1.d: "国际商业集团的育儿基金收到了一批来信。几座工业城镇希望增发津贴，随信附上了工厂的招工告示。另一批来信却说，当地学校已经挤得摆不下新课桌了。\n\n百年人口计划每#v 10年#!议定一次全国的育儿津贴。各地家庭在接下来的十年里能得到多少支持？即便本期不发放津贴，十年后仍可重新选择。"
+ super_company_population.1.f: "“小号的衣裳又卖完了。下回送布来，记得多带几匹细棉布。”\n\n——一位布商的订货信"
+ super_company_population.1.a: "不发放津贴（无出生率加成）"
+ super_company_population.1.b: "普发育儿津贴（出生率 +10%）"
+ super_company_population.1.c: "全面补贴育儿开支（出生率 +100%）"
+ super_company_population_allowance: "百年人口计划：育儿津贴"
+ super_company_population_allowance_desc: "每个家庭都能凭券为孩子领取牛奶、面包和布料。"
+ super_company_population_boom: "百年人口计划：全面育儿补贴"
+ super_company_population_boom_desc: "从婴儿的襁褓到学童的午餐，育儿基金承担了家庭养育孩子的大部分开支。"

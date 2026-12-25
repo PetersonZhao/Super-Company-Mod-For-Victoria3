@@ -101,6 +101,25 @@ super_company_minerals_prepare_page = {
 	remove_variable = super_company_minerals_slot
 }
 
+# Both routes use the same resource IDs. A random site makes this choice final.
+super_company_minerals_choose_resource = {
+	hidden_effect = {
+		set_variable = { name = super_company_minerals_resource value = $RESOURCE$ }
+	}
+	if = {
+		limit = { has_variable = super_company_minerals_random_site }
+		custom_tooltip = super_company_minerals_gain_tt
+		hidden_effect = {
+			super_company_minerals_apply = yes
+			super_company_minerals_finish = yes
+		}
+	}
+	else = {
+		custom_tooltip = $PREVIEW$
+		hidden_effect = { trigger_event = { id = super_company_minerals.3 } }
+	}
+}
+
 # This guard also prevents a stale confirmation from granting resources a second time.
 super_company_minerals_apply = {
 	if = {
@@ -176,6 +195,7 @@ super_company_minerals_apply = {
 
 # Preserve last_year so that cancelling or finishing never grants another offer this year.
 super_company_minerals_finish = {
+	remove_variable = super_company_minerals_random_site
 	remove_variable = super_company_minerals_resource
 	remove_variable = super_company_minerals_pending
 	remove_variable = super_company_minerals_offset

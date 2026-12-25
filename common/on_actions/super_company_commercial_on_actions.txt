@@ -1,9 +1,25 @@
 ﻿# Append a custom action without replacing the vanilla monthly pulse's effects.
 on_monthly_pulse_country = {
-	on_actions = { super_company_commercial_monthly }
+	on_actions = {
+		super_company_commercial_monthly
+		super_company_population_start
+	}
 }
 
 super_company_commercial_monthly = {
 	trigger = { super_company_commercial_can_start = yes }
 	events = { super_company_commercial.1 }
+}
+
+# Only the first offer needs prosperity. The event schedules subsequent reviews.
+super_company_population_start = {
+	trigger = {
+		is_player = yes
+		NOT = { has_variable = super_company_population_started }
+		super_company_commercial_is_prosperous = yes
+	}
+	effect = {
+		set_variable = super_company_population_started
+		trigger_event = { id = super_company_population.1 }
+	}
 }

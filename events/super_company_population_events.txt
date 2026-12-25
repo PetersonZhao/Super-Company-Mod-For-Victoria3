@@ -1,0 +1,42 @@
+﻿namespace = super_company_population
+
+super_company_population.1 = {
+	type = country_event
+	is_popup = yes
+	placement = root
+	title = super_company_population.1.t
+	desc = super_company_population.1.d
+	flavor = super_company_population.1.f
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+
+	trigger = { is_player = yes }
+
+	immediate = {
+		# A late answer can leave a few weeks of the previous policy at review time.
+		if = {
+			limit = { has_modifier = super_company_population_allowance }
+			remove_modifier = super_company_population_allowance
+		}
+		if = {
+			limit = { has_modifier = super_company_population_boom }
+			remove_modifier = super_company_population_boom
+		}
+		trigger_event = { id = super_company_population.1 years = 10 }
+	}
+
+	option = {
+		name = super_company_population.1.a
+		default_option = yes
+	}
+	option = {
+		name = super_company_population.1.b
+		add_modifier = { name = super_company_population_allowance years = 10 }
+	}
+	option = {
+		name = super_company_population.1.c
+		add_modifier = { name = super_company_population_boom years = 10 }
+	}
+}

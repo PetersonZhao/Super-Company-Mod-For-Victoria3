@@ -3,6 +3,7 @@
  super_company_reclamation.1.d: "一场面向粮商的订货会上，国际商业集团展出了一只铺满砂砾的石盘。银色的“编土结节”沿着预设纹路移动，将碎岩、河泥和有机余料重新排列；昨日还留不住水的砂砾，此刻已经托起一层湿润的黑土。\n\n集团将这套装置称为“地表织机”。铺入荒地的微型土壤装配器，能够编出蓄水、通气并供根系扎入的耕作层，再接入缓释灌溉网。公司申请将本年度的一套装置部署到一个已整合地区，把原本无法耕种的土地纳入农田名册。开发费用由集团承担，未来的收成则会沿着现有商路进入市场。"
  super_company_reclamation.1.f: "“请在收货单上填写目的地。”\n“货物是什么？”\n“下一季的田野。”\n\n——国际商业集团订货会现场记录"
  super_company_reclamation.1.a: "批准部署，选定新的田野。"
+ super_company_reclamation.1.random: "随机选址，立即在[SCOPE.sState('super_company_reclamation_selected_state').GetName]开垦。"
  super_company_reclamation.2.t: "地表织机：选择土壤改造地区"
  super_company_reclamation.2.d: "集团的地表工程队已整理出装配器的部署清单。请选择一个由本国完整拥有、且已完成整合的地区，承接本年度的土壤改造工程。\n\n每页最多列出四个地区，可以前后翻页。选定后仍可返回重选；最终批准铺设后，该地区将永久增加#bold 100#!可耕土地。"
  super_company_reclamation.2.empty.d: "由于地区归属或整合情况发生变化，原有部署清单中已没有符合条件的地区。工程队将封存编土结节，本年度的地表改造只能暂缓。"

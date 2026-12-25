@@ -17,6 +17,10 @@ super_company_minerals.1 = {
 	}
 	immediate = {
 		super_company_minerals_begin = yes
+		random_scope_state = {
+			limit = { super_company_minerals_state_eligible = yes }
+			save_scope_as = super_company_minerals_selected_state
+		}
 	}
 
 	option = {
@@ -29,6 +33,15 @@ super_company_minerals.1 = {
 		hidden_effect = {
 			super_company_minerals_build_state_list = yes
 			trigger_event = { id = super_company_minerals.2 }
+		}
+	}
+	option = {
+		name = super_company_minerals.1.random
+		trigger = { super_company_minerals_target_eligible = yes }
+		custom_tooltip = super_company_minerals_random_tt
+		hidden_effect = {
+			set_variable = super_company_minerals_random_site
+			trigger_event = { id = super_company_minerals.4 }
 		}
 	}
 	option = {
@@ -171,7 +184,7 @@ super_company_minerals.2 = {
 	}
 }
 
-# No resource changes until the player explicitly confirms this final event.
+# Manual selection requires one last review before the project takes effect.
 super_company_minerals.3 = {
 	type = country_event
 	is_popup = yes
@@ -273,6 +286,13 @@ super_company_minerals.4 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					has_variable = super_company_minerals_random_site
+					super_company_minerals_target_eligible = yes
+				}
+				desc = super_company_minerals.4.random.d
+			}
+			triggered_desc = {
 				trigger = { super_company_minerals_target_eligible = yes }
 				desc = super_company_minerals.4.d
 			}
@@ -293,60 +313,54 @@ super_company_minerals.4 = {
 	option = {
 		name = super_company_minerals.4.iron
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_iron_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 1 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 1
+			PREVIEW = super_company_minerals_select_iron_tt
 		}
 	}
 
 	option = {
 		name = super_company_minerals.4.coal
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_coal_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 2 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 2
+			PREVIEW = super_company_minerals_select_coal_tt
 		}
 	}
 
 	option = {
 		name = super_company_minerals.4.copper
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_copper_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 6 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 6
+			PREVIEW = super_company_minerals_select_copper_tt
 		}
 	}
 
 	option = {
 		name = super_company_minerals.4.lead
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_lead_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 3 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 3
+			PREVIEW = super_company_minerals_select_lead_tt
 		}
 	}
 
 	option = {
 		name = super_company_minerals.4.sulfur
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_sulfur_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 4 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 4
+			PREVIEW = super_company_minerals_select_sulfur_tt
 		}
 	}
 
 	option = {
 		name = super_company_minerals.4.gold
 		trigger = { super_company_minerals_target_eligible = yes }
-		custom_tooltip = super_company_minerals_select_gold_tt
-		hidden_effect = {
-			set_variable = { name = super_company_minerals_resource value = 5 }
-			trigger_event = { id = super_company_minerals.3 }
+		super_company_minerals_choose_resource = {
+			RESOURCE = 5
+			PREVIEW = super_company_minerals_select_gold_tt
 		}
 	}
 
@@ -354,7 +368,15 @@ super_company_minerals.4 = {
 		name = super_company_minerals.back
 		trigger = { super_company_minerals_country_eligible = yes }
 		custom_tooltip = super_company_minerals_page_tt
-		hidden_effect = { trigger_event = { id = super_company_minerals.2 } }
+		hidden_effect = {
+			# The random route skipped the manual list. Build it only on return.
+			if = {
+				limit = { has_variable = super_company_minerals_random_site }
+				remove_variable = super_company_minerals_random_site
+				super_company_minerals_build_state_list = yes
+			}
+			trigger_event = { id = super_company_minerals.2 }
+		}
 	}
 	option = {
 		name = super_company_minerals.cancel

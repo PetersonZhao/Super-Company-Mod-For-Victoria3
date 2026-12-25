@@ -1,0 +1,11 @@
+﻿l_english:
+ super_company_population.1.t: "International Commercial Group: The Hundred-Year Population Plan"
+ super_company_population.1.d: "Letters have arrived at the International Commercial Group's family fund. Several industrial towns appeal for generous allowances, enclosing notices of vacancies at their mills. Elsewhere, schoolmasters write that their classrooms cannot fit another desk.\n\nThe Hundred-Year Population Plan calls for a national review every #v 10 years#!. How much support should families receive for the next decade? Even if we offer no aid this term, we can reconsider in ten years."
+ super_company_population.1.f: "\"We've sold out of the smallest sizes again. Please send a few extra bolts of fine cotton with the next delivery.\"\n\n— A draper's order"
+ super_company_population.1.a: "Offer no aid (no birth rate bonus)"
+ super_company_population.1.b: "Pay a family allowance (+10% birth rate)"
+ super_company_population.1.c: "Cover child-rearing expenses (+100% birth rate)"
+ super_company_population_allowance: "Population Plan: Family Allowance"
+ super_company_population_allowance_desc: "Families can redeem vouchers for milk, bread, and cloth for their children."
+ super_company_population_boom: "Population Plan: Comprehensive Family Support"
+ super_company_population_boom_desc: "From swaddling cloth to school lunches, the fund covers most of the cost of raising a child."

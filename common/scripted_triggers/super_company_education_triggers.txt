@@ -2,10 +2,7 @@
 super_company_education_can_unlock = {
 	is_player = yes
 	NOT = { has_variable = super_company_education_unlocked }
-	any_company = {
-		is_company_type = company_type:company_international_commercial_group
-		company_is_prosperous = yes
-	}
+	super_company_commercial_is_prosperous = yes
 }
 
 # State scope. Unlike resource development, a state modifier is safe in split regions.

@@ -1,0 +1,10 @@
+﻿# The monthly on_action supplies the number of extra points as a multiplier.
+super_company_construction_output = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_construction_add = 1
+}
+
+super_company_university_output = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_weekly_innovation_add = 1
+}

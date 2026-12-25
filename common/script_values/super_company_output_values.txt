@@ -1,0 +1,56 @@
+﻿# Country scope. Count only staffed levels on a known 1.15 production method.
+# Rates match the unmodified workforce_scaled outputs in 13_construction and
+# 07_government. Reading the country's total would count our own bonus again.
+super_company_construction_bonus = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_construction_sector }
+		add = {
+			value = this.level
+			multiply = this.occupancy
+			if = {
+				limit = { has_active_production_method = pm_wooden_buildings }
+				multiply = 2
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_iron_frame_buildings }
+				multiply = 5
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_steel_frame_buildings }
+				multiply = 10
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_arc_welded_buildings }
+				multiply = 15
+			}
+			else = { multiply = 0 }
+		}
+	}
+	multiply = modifier:country_super_company_construction_output_mult
+}
+
+super_company_university_bonus = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_university }
+		add = {
+			value = this.level
+			multiply = this.occupancy
+			if = {
+				limit = { has_active_production_method = pm_scholastic_education }
+				multiply = 1
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_philosophy_department }
+				multiply = 1.5
+			}
+			else_if = {
+				limit = { has_active_production_method = pm_analytical_philosophy_department }
+				multiply = 2
+			}
+			else = { multiply = 0 }
+		}
+	}
+	multiply = modifier:country_super_company_university_output_mult
+}

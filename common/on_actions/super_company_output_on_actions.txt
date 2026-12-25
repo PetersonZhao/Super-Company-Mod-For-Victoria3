@@ -1,0 +1,81 @@
+﻿# No building scans outside countries with the relevant prosperity bonus.
+on_monthly_pulse_country = {
+	on_actions = { super_company_output_monthly }
+}
+
+super_company_output_monthly = {
+	trigger = {
+		OR = {
+			modifier:country_super_company_construction_output_mult > 0
+			modifier:country_super_company_university_output_mult > 0
+			has_modifier = super_company_construction_output
+			has_modifier = super_company_university_output
+		}
+	}
+	effect = {
+		# Replace last month's points. The expiry also limits stale bonuses if a pulse is missed.
+		if = {
+			limit = { has_modifier = super_company_construction_output }
+			remove_modifier = super_company_construction_output
+		}
+		if = {
+			limit = { modifier:country_super_company_construction_output_mult > 0 }
+			save_temporary_scope_value_as = {
+				name = super_company_construction_points
+				value = super_company_construction_bonus
+			}
+			if = {
+				limit = { scope:super_company_construction_points > 0 }
+				add_modifier = {
+					name = super_company_construction_output
+					multiplier = scope:super_company_construction_points
+					months = 2
+				}
+			}
+		}
+
+		if = {
+			limit = { has_modifier = super_company_university_output }
+			remove_modifier = super_company_university_output
+		}
+		if = {
+			limit = { modifier:country_super_company_university_output_mult > 0 }
+			save_temporary_scope_value_as = {
+				name = super_company_university_points
+				value = super_company_university_bonus
+			}
+			if = {
+				limit = { scope:super_company_university_points > 0 }
+				add_modifier = {
+					name = super_company_university_output
+					multiplier = scope:super_company_university_points
+					months = 2
+				}
+			}
+		}
+	}
+}
+
+on_company_disbanded = {
+	on_actions = { super_company_output_disbanded }
+}
+
+super_company_output_disbanded = {
+	trigger = { exists = scope:company }
+	effect = {
+		if = {
+			limit = {
+				has_modifier = super_company_construction_output
+				scope:company = { is_company_type = company_type:company_global_construction_group }
+			}
+			remove_modifier = super_company_construction_output
+		}
+		else_if = {
+			limit = {
+				has_modifier = super_company_university_output
+				scope:company = { is_company_type = company_type:company_tech_industrial_group }
+			}
+			remove_modifier = super_company_university_output
+		}
+	}
+}

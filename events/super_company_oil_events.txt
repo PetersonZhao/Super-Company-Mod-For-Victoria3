@@ -17,6 +17,10 @@ super_company_oil.1 = {
 	}
 	immediate = {
 		super_company_oil_begin = yes
+		random_scope_state = {
+			limit = { super_company_oil_state_eligible = yes }
+			save_scope_as = super_company_oil_selected_state
+		}
 	}
 
 	option = {
@@ -30,6 +34,15 @@ super_company_oil.1 = {
 			super_company_oil_build_state_list = yes
 			trigger_event = { id = super_company_oil.2 }
 		}
+	}
+	option = {
+		name = super_company_oil.1.random
+		trigger = { super_company_oil_can_confirm = yes }
+		custom_tooltip = {
+			text = super_company_oil_gain_tt
+			super_company_oil_apply = yes
+		}
+		hidden_effect = { super_company_oil_finish = yes }
 	}
 	option = {
 		name = super_company_oil.cancel
@@ -171,7 +184,7 @@ super_company_oil.2 = {
 	}
 }
 
-# No resource changes until the player explicitly confirms this final event.
+# Manual selection requires one last review before the project takes effect.
 super_company_oil.3 = {
 	type = country_event
 	is_popup = yes
